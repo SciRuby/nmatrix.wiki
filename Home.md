@@ -4,10 +4,10 @@ We believe that the time for a Ruby science and visualization package has come a
 
 ## Project Status
 
-As we are currently pre-alpha, documentation is a work in progress. If you want to get involved, please drop by our [Google Group](http://groups.google.com/group/sciruby-dev) or our IRC channel, #sciruby.
+As we are currently pre-alpha, documentation is a work in progress. If you want to get involved, please drop by our [Google Group](http://groups.google.com/group/sciruby-dev) or our IRC channel, #sciruby. Please note that SciRuby and NMatrix require Ruby 1.9.2 or higher. Individual components may work with Ruby 1.8, but we may not be able to help you if you have trouble.
 
 ## Table of Contents
 
 * [[NMatrix]]
-* [ Statsample ]
-* [ Rubyvis ]
+* [[Statsample]]
+* [[Rubyvis]]
