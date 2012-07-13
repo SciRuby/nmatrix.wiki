@@ -67,3 +67,20 @@ If the array of values has fewer elements than the matrix requires, ``NMatrix.ne
     1  2  3  1  2  3
     1  2  3  1  2  3
 
+### Mathematical operations
+
+[TODO]
+
+### Advanced features
+
+NMatrix supports several data types. NMatrix will try to guess the dtype based on the first initial value you provide (e.g., NMatrix.new(4, [0.0, 1]) will be :float32), but you can choose to provide a dtype in addition to or in lieu of initial values:
+
+    >> n = NMatrix.new(4, [0,1], :rational128)
+    >> n.pretty_print
+    0/1  1/1  0/1  1/1
+    0/1  1/1  0/1  1/1
+    0/1  1/1  0/1  1/1
+    0/1  1/1  0/1  1/1
+    >> m = NMatrix.new(4, :int64)  # no initialization of values
+
+
