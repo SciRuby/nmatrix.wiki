@@ -67,6 +67,18 @@ If the array of values has fewer elements than the matrix requires, ``NMatrix.ne
     1  2  3  1  2  3
     1  2  3  1  2  3
 
+### Pre-defined matrices (wishlist)
+
+NMatrix does no currently provide much in the way of convenience matrices, but it should. Here is a list of functions that NMatrix should provide:
+
+    ones(3,3)            #  A 3x3 matrix of ones.
+    zeros(4,4,4)         # A 4x4x4 matrix of zeros.
+    eye(5,5)             #  A 5x5 identity matrix.
+    seq(8)               # An 8-vector with a sequence of values from (say) 0 o 7.
+    
+    linspace(0,pi,100)   # To make MATLAB users happy (100 values from 0 to pi).
+
+
 ### Mathematical operations
 
 [TODO]
@@ -83,4 +95,25 @@ NMatrix supports several data types. NMatrix will try to guess the dtype based o
     0/1  1/1  0/1  1/1
     >> m = NMatrix.new(4, :int64)  # no initialization of values
 
+The storage type (stype) can also be specified, prior to the dimension argument. However, with sparse storage formats, initial values don’t make sense, and these matrices will contain zeros by default.
+
+    # empty list-of-lists-of-lists 4x3x4 matrix
+    n = NMatrix.new(:list, [4,3,4], :int64)
+    
+    # Ruby objects in a 'Yale' sparse matrix
+    m = NMatrix.new(:yale, [5,4], :object)
+    
+    # A byte matrix containing a gradient
+    o = NMatrix.new(:dense, 5, [0,1,2,3,4], :byte)
+
+The matrix m created above is a Yale-format sparse matrix, or more specifically, “new Yale,” which differs from “old Yale” in that the diagonal is stored separately from the non-diagonal elements. Thus, diagonals can be accessed and set in constant time.
+
+Currently, all storage is row-based.
+
+You can also convert between any of these three stypes using cast:
+
+    n = NMatrix.new(:list, 4, :int64)
+    n[0,0] = 5
+    n[0,3] = -2
+    dense = n.cast(:dense, :int64)
 
