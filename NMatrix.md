@@ -21,16 +21,32 @@ SciRuby developers: ``git clone git://github.com/SciRuby/nmatrix.git``
 
 ## Brief Tutorial
 
-Currently, you create NMatrix objects with the NMatrix#new method. The first parameter is the dimensions of the matrix, and the second parameter contains the initial values.
+### Creating matrices
 
-    >> n = NMatrix.new(4, 0) # a square 4x4 dense zero matrix
-    => #<NMatrix:0x9a57e14shape:[4,4] dtype:int32 stype:dense>
+Currently, you create NMatrix objects with the ``NMatrix#new`` method. The first parameter is the dimensions of the matrix, and the second parameter contains the initial values. For example, the following creates a 3x4 matrix filled with zeros:
+
+    >> n = NMatrix.new( [3, 4], 0)
+    >> n.pretty_print
+    0  0  0  0
+    0  0  0  0
+    0  0  0  0
+    => nil
+
+If the first parameter is an integer, ``NMatrix.new`` returns a square matrix.
+
+    >> n = NMatrix.new( 4, 0)   # Same as NMatri.new( [4,4], 0 )
     >> n.pretty_print
     0  0  0  0
     0  0  0  0
     0  0  0  0
     0  0  0  0
     => nil
+
+Matrices need not have only two dimensions:
+
+    # Create a 3D matrix (4 x 4 x 4)
+    b = NMatrix.new([4,4,4], 0)
+
 
 
 
