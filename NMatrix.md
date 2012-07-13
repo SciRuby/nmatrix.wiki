@@ -71,9 +71,9 @@ If the array of values has fewer elements than the matrix requires, ``NMatrix.ne
 
 NMatrix does no currently provide much in the way of convenience matrices, but it should. Here is a list of functions that NMatrix should provide:
 
-    ones(3,3)            #  A 3x3 matrix of ones.
+    ones(3,3)            # A 3x3 matrix of ones.
     zeros(4,4,4)         # A 4x4x4 matrix of zeros.
-    eye(5,5)             #  A 5x5 identity matrix.
+    eye(5,5)             # A 5x5 identity matrix.
     seq(8)               # An 8-vector with a sequence of values from (say) 0 o 7.
     
     linspace(0,pi,100)   # To make MATLAB users happy (100 values from 0 to pi).
