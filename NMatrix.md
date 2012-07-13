@@ -67,21 +67,50 @@ If the array of values has fewer elements than the matrix requires, ``NMatrix.ne
     1  2  3  1  2  3
     1  2  3  1  2  3
 
-### Pre-defined matrices (wishlist)
+### Matrix functions and operations (wishlist)
 
-NMatrix does no currently provide much in the way of convenience matrices, but it should. Here is a list of functions that NMatrix should provide:
+NMatrix supports the standard arithmetic operations on matrices:
+
+    >> a = NMatrix.new([3,3], 2)
+    >>
+    >> a + a       # Component-wise / Matrix addition.
+    >> a - a       # Component-wise / Matrix subtraction.
+    >> a * a       # Component-wise multiplication.
+    >> a.mult a    # Matrix multiplication.
+
+FIXME: I think "a.mult" needs to be added as a shortcut.
+
+NMatrix is currently pre-alpha and does not provide shortcuts for standard matrices. However, shortcuts are planned for the future. Here is a list of possible shortcut functions that NMatrix could provide:
 
     ones(3,3)            # A 3x3 matrix of ones.
     zeros(4,4,4)         # A 4x4x4 matrix of zeros.
     eye(5,5)             # A 5x5 identity matrix.
     seq(8)               # An 8-vector with a sequence of values from (say) 0 o 7.
+    rand(6,6)            # A 6x6 matrix of random values between 0 and 1.
     
     linspace(0,pi,100)   # To make MATLAB users happy (100 values from 0 to pi).
+    indgen(8)            # To make IDL users happy (same as "seq(8)").
+
+Functions that reduce the dimensionality of a matrix: NMatrix could borrow an idea from PDL and have two sets of functions:
+
+    sum   vs   sumover
+    avg   vs   average
+    max   vs   maximum
+    min   vs   minimum
+
+Where the long-name versions act over only one dimension and the short-name versions act over an entire matrix. For example:
+
+    >> a = NMatrix.new([3,3], 2)
+    >> sum(a)
+    => 54
+    >> sumover(a).pretty_print
+    18  18  18
 
 
-### Mathematical operations
+### Solving linear systems
 
-[TODO]
+FIXME: Talk about how to solve "A x = b", as well as standard decompositions like QR, LU and SVD.
+
 
 ### Advanced features
 
@@ -116,4 +145,3 @@ You can also convert between any of these three stypes using cast:
     n[0,0] = 5
     n[0,3] = -2
     dense = n.cast(:dense, :int64)
-
