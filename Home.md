@@ -4,6 +4,6 @@ We believe that the time for a Ruby science and visualization package has come a
 
 # Table of Contents
 
-* [ NMatrix ]
+* [[NMatrix]]
 * [ Statsample ]
 * [ Rubyvis ]
