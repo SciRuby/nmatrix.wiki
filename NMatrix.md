@@ -47,6 +47,23 @@ Matrices need not have only two dimensions:
     # Create a 3D matrix (4 x 4 x 4)
     b = NMatrix.new([4,4,4], 0)
 
+NVector is a short-cut for a one-dimensional matrix. In addition, the second parameter to ``NMatrix.new`` can be an array which specifies all the values in the matrix:
 
+    >> x = NVector.new(5, [1,2,3,4,5])
+    >> x.pretty_print
+    1  2  3  4  5
+    => nil
+    
+    >> B = NMatrix.new([2,5], [1,2,3,4,5,6,7,8,9,0])
+    >> B.pretty_print
+    1 2 3 4 5
+    6 7 8 9 0
 
+If the array of values has fewer elements than the matrix requires, ``NMatrix.new`` will repeat the array as many times as required:
+
+    >> q = NMatrix.new([3,6], [1,2,3])
+    >> q.pretty_print
+    1  2  3  1  2  3
+    1  2  3  1  2  3
+    1  2  3  1  2  3
 
