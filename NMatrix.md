@@ -23,13 +23,11 @@ SciRuby developers: ``git clone git://github.com/SciRuby/nmatrix.git``
 
 Currently, you create NMatrix objects with the NMatrix#new method. The first parameter is the dimensions of the matrix, and the second parameter contains the initial values.
 
-[code]
->> n = NMatrix.new(4, 0) # a square 4x4 dense zero matrix
-=> #<NMatrix:0x9a57e14shape:[4,4] dtype:int32 stype:dense>
->> n.pretty_print
-0  0  0  0
-0  0  0  0
-0  0  0  0
-0  0  0  0
-=> nil
-[/code]
+ >> n = NMatrix.new(4, 0) # a square 4x4 dense zero matrix
+ => #<NMatrix:0x9a57e14shape:[4,4] dtype:int32 stype:dense>
+ >> n.pretty_print
+ 0  0  0  0
+ 0  0  0  0
+ 0  0  0  0
+ 0  0  0  0
+ => nil
