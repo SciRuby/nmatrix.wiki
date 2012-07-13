@@ -1,4 +1,4 @@
-NMatrix is an experimental linear algebra library for Ruby, written mostly in C. NMatrix was inspired by and based heavily upon NArray, by Masahiro Tanaka.
+NMatrix is an experimental linear algebra library for Ruby, written mostly in C. It can be used with or without SciRuby, but is part of the SciRuby project. NMatrix was inspired by and based heavily upon NArray, by Masahiro Tanaka.
 
 ## Features
 
@@ -18,4 +18,3 @@ NMatrix makes use of and exposes the CBLAS API included in ATLAS. However, we ha
 General users:  ``gem install nmatrix``
 
 SciRuby developers: ``git clone git://github.com/SciRuby/nmatrix.git``
-
