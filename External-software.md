@@ -24,3 +24,7 @@ access to databases.
 * Creating files in various graphics formats, like PostScript, PNG and SVG.
 * Interfacing Python and Ruby code in both directions.
 * Interfacing Monte Carlo event generators.
+
+### [HippoDraw](http://www.slac.stanford.edu/grp/ek/hippodraw/)
+
+> HippoDraw provides a highly interactive data analysis environment. It is written in C++ with the Qt library from Trolltech. HippoDraw can be used as a stand-a-lone application or a Python extension module. In the latter case, Python is effectively the scripting language for HippoDraw.
