@@ -58,3 +58,19 @@ License: GPL
 Both of these are general purpose numerical libraries, with broadly similar goals. GSL is much older and complete, while ALGLIB seems to be easier to port to other languages. ALGLIB is written in specially designed pseudocode which is automatically translated into several target programming languages. Both libraries provide features like linear algebra, ODEs, numerical integration, FFTs and so on. I mentioned both because I don't know if it would be easier to first use ALGLIB and later "graduate" to GSL, or if it is better to just bite the bullet and go to GSL directly.
 
 
+### [SOFA (Standards of Fundamental Astronomy)](http://www.iausofa.org/)
+
+License: SOFA Software License
+
+SOFA is a collection of subroutines that implement official IAU (International Astronomical Union) algorithms for astronomical computations. The library is available in Fortran and C. The subroutines in the libraries cover the following areas:
+
+* Calendars.
+* Time scales.
+* Earth's rotation and sidereal time.
+* Ephemerides (limited precision).
+* Precession, nutation, polar motion.
+* Proper motion.
+* Star catalog conversions.
+
+The SOFA software license is a permissive license broadly similar to the 4-clause BSD license. That means that though it is probably open source, it is likely that it is not GPL compatible.
+
