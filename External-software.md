@@ -2,7 +2,9 @@ This is a brief list of software packages or libraries which are not part of Sci
 
 ### [ROOT](http://root.cern.ch/drupal/)
 
-A highly advanced package for scientific visualization and data analysis, primarily in the area of particle physics. ROOT is developed by CERN and contains many features specific to high energy physics, though it is also used for astrophysics and data mining. One important property of ROOT is that it already contains [full Ruby bindings](http://root.cern.ch/root/HowtoRuby.html). ROOT is a somewhat overwhelming package, but it is very much keeping in mind for the future. ROOT is published under the LGPL license.
+License: LGPL
+
+A highly advanced package for scientific visualization and data analysis, primarily in the area of particle physics. ROOT is developed by CERN and contains many features specific to high energy physics, though it is also used for astrophysics and data mining. One important property of ROOT is that it already contains [full Ruby bindings](http://root.cern.ch/root/HowtoRuby.html). ROOT is a somewhat overwhelming package, but it is very much keeping in mind for the future.
 
 ![Sample plot](http://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/2D_ROI.jpg/300px-2D_ROI.jpg)
 
@@ -27,6 +29,8 @@ access to databases.
 
 ### [HippoDraw](http://www.slac.stanford.edu/grp/ek/hippodraw/)
 
+License: GPL
+
 > HippoDraw provides a highly interactive data analysis environment. It is written in C++ with the Qt library from Trolltech. HippoDraw can be used as a stand-a-lone application or a Python extension module. In the latter case, Python is effectively the scripting language for HippoDraw.
 
 Wikipedia says that HippoDraw is being developed primarily for the analysis and presentation of particle physics and astrophysics data, but may be useful in other fields. The sole developer is Paul Kunz (particle physicist, originator of GNUstep) who also maintains the Python bindings. The Python bindings seem to be a very important part of the project. It would be nice to talk to Dr Kunz about possible Ruby bindings at some point.
@@ -36,6 +40,8 @@ Wikipedia says that HippoDraw is being developed primarily for the analysis and 
 
 ### [Madagascar](http://en.wikipedia.org/wiki/Madagascar_%28software%29)
 
+License: GPL
+
 Madagascar is a software package for multidimensional data analysis and reproducible computational experiments. It appears to be geared toward geophysics. Among other things, Madagascar includes:
 
 * Standalone programs for out-of-core data analysis;
@@ -44,5 +50,11 @@ Madagascar is a software package for multidimensional data analysis and reproduc
 
 Since there are already many bindings, it would be worth investigating whether Ruby can be added to the list.
 
+
+### [GNU Scientific Library](http://www.gnu.org/software/gsl/) and [ALGLIB](http://www.alglib.net/)
+
+License: GPL
+
+Both of these are general purpose numerical libraries, with broadly similar goals. GSL is much older and complete, while ALGLIB seems to be easier to port to other languages. ALGLIB is written in specially designed pseudocode which is automatically translated into several target programming languages. Both libraries provide features like linear algebra, ODEs, numerical integration, FFTs and so on. I mentioned both because I don't know if it would be easier to first use ALGLIB and later "graduate" to GSL, or if it is better to just bite the bullet and go to GSL directly.
 
 
