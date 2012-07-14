@@ -32,3 +32,14 @@ access to databases.
 Wikipedia says that HippoDraw is being developed primarily for the analysis and presentation of particle physics and astrophysics data, but may be useful in other fields. The sole developer is Paul Kunz (particle physicist, originator of GNUstep) who also maintains the Python bindings. The Python bindings seem to be a very important part of the project. It would be nice to talk to Dr Kunz about possible Ruby bindings at some point.
 
 ![Sample plots](http://www.slac.stanford.edu/grp/ek/hippodraw/canvaswindow.png)
+
+
+### [Madagascar](http://en.wikipedia.org/wiki/Madagascar_(software))
+
+Madagascar is a software package for multidimensional data analysis and reproducible computational experiments. It appears to be geared toward geophysics. Among other things, Madagascar includes:
+
+* Standalone programs for out-of-core data analysis;
+* Standalone programs for geophysical data processing and imaging;
+* A development kit for C, C++, Java, Fortran-77, Fortran-90, Python, Matlab, and Octave.
+
+Since there are already many bindings, it would be worth investigating whether Ruby can be added to the list.
