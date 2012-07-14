@@ -28,3 +28,5 @@ access to databases.
 ### [HippoDraw](http://www.slac.stanford.edu/grp/ek/hippodraw/)
 
 > HippoDraw provides a highly interactive data analysis environment. It is written in C++ with the Qt library from Trolltech. HippoDraw can be used as a stand-a-lone application or a Python extension module. In the latter case, Python is effectively the scripting language for HippoDraw.
+
+![Sample plots](http://www.slac.stanford.edu/grp/ek/hippodraw/canvaswindow.png)
