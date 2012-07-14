@@ -29,4 +29,6 @@ access to databases.
 
 > HippoDraw provides a highly interactive data analysis environment. It is written in C++ with the Qt library from Trolltech. HippoDraw can be used as a stand-a-lone application or a Python extension module. In the latter case, Python is effectively the scripting language for HippoDraw.
 
+Wikipedia says that HippoDraw is being developed primarily for the analysis and presentation of particle physics and astrophysics data, but may be useful in other fields. The sole developer is Paul Kunz (particle physicist, originator of GNUstep) who also maintains the Python bindings. The Python bindings seem to be a very important part of the project. It would be nice to talk to Dr Kunz about possible Ruby bindings at some point.
+
 ![Sample plots](http://www.slac.stanford.edu/grp/ek/hippodraw/canvaswindow.png)
