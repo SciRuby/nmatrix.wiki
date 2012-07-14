@@ -2,7 +2,7 @@ This is a brief list of software packages or libraries which are not part of Sci
 
 ### [ROOT](http://root.cern.ch/drupal/)
 
-<style type="text/css">span { float: right }</span>
+<style type="text/css">span { float: right }</style>
 
 <span>A highly advanced package for scientific visualization and data analysis, primarily in the area of particle physics. ROOT is developed by CERN and contains many features specific to high energy physics, though it is also used for astrophysics and data mining. One important property of ROOT is that it already contains [full Ruby bindings](http://root.cern.ch/root/HowtoRuby.html). ROOT is a somewhat overwhelming package, but it is very much keeping in mind for the future. ROOT is published under the LGPL license.</span>
 
