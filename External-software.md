@@ -34,7 +34,7 @@ Wikipedia says that HippoDraw is being developed primarily for the analysis and 
 ![Sample plots](http://www.slac.stanford.edu/grp/ek/hippodraw/canvaswindow.png)
 
 
-### [Madagascar]("http://en.wikipedia.org/wiki/Madagascar_(software)")
+### [Madagascar](http://en.wikipedia.org/wiki/Madagascar_%28software%29)
 
 Madagascar is a software package for multidimensional data analysis and reproducible computational experiments. It appears to be geared toward geophysics. Among other things, Madagascar includes:
 
