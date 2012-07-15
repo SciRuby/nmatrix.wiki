@@ -1,5 +1,14 @@
 This is a brief list of software packages or libraries which are not part of SciRuby, and may not even have Ruby bindings, but are nonetheless interesting. These are packages that are worth remembering as possible targets of future work for SciRuby. All the software in this list is open source.
 
+### [Gnuplot](http://www.gnuplot.info/) and [PLplot](http://plplot.sourceforge.net/)
+
+SciRuby needs plotting libraries.
+
+* Gnuplot is a mature product with a powerful feature set, especially for 2D plotting, and in particular it is easy to make a passable Ruby module that uses Gnuplot for plotting. You just have to open a pipe to Gnuplot in batch mode and send in commands. Gnuplot is the plotting engine behind Octave (MATLAB clone).
+
+* PLplot is an actual library, so you have to write bindings for it. There are already bindings for several programming language, so hopefully it won't be too hard to make Ruby bindings. I don't know exactly how its feature set compares to Gnuplot.
+
+
 ### [ROOT](http://root.cern.ch/drupal/)
 
 License: LGPL
@@ -73,4 +82,3 @@ SOFA is a collection of subroutines that implement official IAU (International A
 * Star catalog conversions.
 
 The SOFA software license is a permissive license broadly similar to the 4-clause BSD license. That means that though it is probably open source, it is likely that it is not GPL compatible.
-
