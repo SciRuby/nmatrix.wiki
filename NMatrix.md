@@ -15,6 +15,8 @@ NMatrix makes use of and exposes the CBLAS API included in ATLAS. However, we ha
 
 ## Installation
 
+see [NMatrix Installation](NMatrix Installation) for details
+
 General users:  ``gem install nmatrix``
 
 SciRuby developers: ``git clone git://github.com/SciRuby/nmatrix.git``
