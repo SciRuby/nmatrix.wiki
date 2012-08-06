@@ -91,9 +91,9 @@ NMatrix supports the standard arithmetic operations on matrices:
     >> a * a       # Component-wise multiplication.
     >> a.mult a    # Matrix multiplication.
 
-FIXME: I think "a.mult" needs to be added as a shortcut.
+FIXME: I think `a.mult` needs to be added as a shortcut.
 
-FIXME2: I think that a * a should be matrix multiplication and component-wise multiplication should be another shortcut. (agarie)
+FIXME2: I think that `a * a` should be matrix multiplication and component-wise multiplication should be another shortcut. (agarie)
 
 ### Shortcuts
 
