@@ -9,6 +9,9 @@ As we are currently pre-alpha, documentation is a work in progress. If you want 
 ## Table of Contents
 
 * [[NMatrix]]
-* [[Statsample]]
-* [[Rubyvis]]
 * [[External Software]]
+
+## Other SciRuby projects
+
+* [Statsample](https://github.com/SciRuby/statsample)
+* [Rubyvis](https://github.com/clbustos/rubyvis)
