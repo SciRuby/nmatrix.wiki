@@ -103,16 +103,13 @@ FIXME2: I think that `a * a` should be matrix multiplication and component-wise 
     zeros(4,4) or zeroes(4,4)    # Creates a matrix of zeros with dimensions as parameters.
     identify(5,5) or eye(5,5)    # A 5x5 identity matrix.
     seq(8)                       # An 8-vector with a sequence of values from (say) 0 o 7.
+    rand(6,6)                    # A 6x6 matrix of random values between 0 and 1.
     
     linspace(0,pi,100)           # To make MATLAB users happy (100 values from 0 to pi).
     indgen(8)                    # To make IDL users happy. Same as `seq(8, :int32)`.
     findgen(8)                   # Same as `seq(8, :float32)`.
     bindgen(8)                   # Same as `seq(8, :byte)`.
     cindgen(8)                   # Same as `seq(8, :complex64)`.
-
-We still need a shortcut for random matrices:
-
-    rand(6,6)                    # A 6x6 matrix of random values between 0 and 1.
     
 Functions that reduce the dimensionality of a matrix: NMatrix could borrow an idea from PDL and have two sets of functions:
 
