@@ -49,6 +49,17 @@ Matrices need not have only two dimensions:
     # Create a 3D matrix (4 x 4 x 4)
     b = NMatrix.new([4,4,4], 0)
 
+### Simpler constructor for matrices
+
+Thanks to [Daniel Carrera](https://github.com/dcarrera), we have an in-line constructor that makes creating matrices a very simple and readable operation:
+
+    a = N[ 1,2,3,4 ]             # =>  1.0  2.0  3.0  4.0
+    a = N[ 1,2,3,4, :int32 ]     # =>  1    2    3    4
+    a = N[ [1,2,3], [3,4,5] ]    # =>  1.0  2.0  3.0
+                                       3.0  4.0  5.0
+
+### NVector
+
 NVector is a short-cut for a one-dimensional matrix. In addition, the second parameter to ``NMatrix.new`` can be an array which specifies all the values in the matrix:
 
     >> x = NVector.new(5, [1,2,3,4,5])
