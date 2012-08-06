@@ -82,17 +82,27 @@ NMatrix supports the standard arithmetic operations on matrices:
 
 FIXME: I think "a.mult" needs to be added as a shortcut.
 
-NMatrix is currently pre-alpha and does not provide shortcuts for standard matrices. However, shortcuts are planned for the future. Here is a list of possible shortcut functions that NMatrix could provide:
+FIXME2: I think that a * a should be matrix multiplication and component-wise multiplication should be another shortcut. (agarie)
 
-    ones(3,3)            # A 3x3 matrix of ones.
-    zeros(4,4,4)         # A 4x4x4 matrix of zeros.
-    eye(5,5)             # A 5x5 identity matrix.
-    seq(8)               # An 8-vector with a sequence of values from (say) 0 o 7.
-    rand(6,6)            # A 6x6 matrix of random values between 0 and 1.
+### Shortcuts
+
+[Daniel Carrera](https://github.com/dcarrera) has written some shortcuts for NMatrix. They are as follows:
+
+    ones(3,3)                    # A 3x3 matrix of ones.
+    zeros(4,4) or zeroes(4,4)    # Creates a matrix of zeros with dimensions as parameters.
+    identify(5,5) or eye(5,5)    # A 5x5 identity matrix.
+    seq(8)                       # An 8-vector with a sequence of values from (say) 0 o 7.
     
-    linspace(0,pi,100)   # To make MATLAB users happy (100 values from 0 to pi).
-    indgen(8)            # To make IDL users happy (same as "seq(8)").
+    linspace(0,pi,100)           # To make MATLAB users happy (100 values from 0 to pi).
+    indgen(8)                    # To make IDL users happy. Same as `seq(8, :int32)`.
+    findgen(8)                   # Same as `seq(8, :float32)`.
+    bindgen(8)                   # Same as `seq(8, :byte)`.
+    cindgen(8)                   # Same as `seq(8, :complex64)`.
 
+We still need a shortcut for random matrices:
+
+    rand(6,6)                    # A 6x6 matrix of random values between 0 and 1.
+    
 Functions that reduce the dimensionality of a matrix: NMatrix could borrow an idea from PDL and have two sets of functions:
 
     sum   vs   sumover
