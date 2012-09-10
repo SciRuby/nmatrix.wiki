@@ -57,10 +57,18 @@ Clean up any previous attempts to compile:
 
     rm -rf tmp
 
-```bash
-export C_INCLUDE_PATH=/System/Library/Frameworks/Accelerate.framework/Versions/Current/Frameworks/vecLib.framework/Versions/Current/Headers/
-export CPLUS_INCLUDE_PATH=/System/Library/Frameworks/Accelerate.framework/Versions/Current/Frameworks/vecLib.framework/Versions/Current/Headers/
+We want to include `cblas.h` but not `clapack.h`. Both are in `/System/Library/Frameworks/Accelerate.framework/Versions/Current/Frameworks/vecLib.framework/Versions/Current/Headers/`, so we can't just set `C_INCLUDE_PATH` and `CPLUS_INCLUDE_PATH`. Instead, create a symlink:
 
+    sudo ln -s /System/Library/Frameworks/Accelerate.framework/Versions/Current/Frameworks/vecLib.framework/Versions/Current/Headers/cblas.h /usr/include/cblas.h
+
+Unset environment variables, in case you had previously set them:
+
+```sh
+unset C_INCLUDE_PATH
+unset CPLUS_INCLUDE_PATH
+```
+
+```sh
 git clone https://github.com/SciRuby/nmatrix.git
 cd nmatrix
 bundle
