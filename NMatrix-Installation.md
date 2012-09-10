@@ -14,7 +14,13 @@ gem install nmatrix
 
 ## Mac OS X
 
-### Lion 10.7.4 and Xcode 4.3.2
+### Lion 10.7.4
+
+#### Xcode
+
+Download Xcode from the App Store and run Install Xcode. Run Xcode and open its Preferences pane. Go to the Downloads tab and install Command Line Tools.
+
+#### Homebrew
 
 You will need [Homebrew](http://mxcl.github.com/homebrew/). Make sure everything's OK with `brew doctor`.
 
