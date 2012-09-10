@@ -16,6 +16,8 @@ gem install nmatrix
 
 ### Lion 10.7.4 and Xcode 4.3.2
 
+You will need [Homebrew](http://mxcl.github.com/homebrew/). Make sure everything's OK with `brew doctor`.
+
 #### Upgrade GCC
 
 Check your version of GCC:
