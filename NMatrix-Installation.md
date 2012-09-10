@@ -67,4 +67,4 @@ bundle
 bundle exec rake compile
 ```
 
-This will fail. If you open the Makefile - possibly under `tmp/x86_64-darwin11.4.0/nmatrix/1.9.3/Makefile` - you can try replacing the `CC` and `CXX` values with either `clang` and `clang++` or `gcc-4.7` and `g++-4.7`.
+This will fail. See [#34](https://github.com/SciRuby/nmatrix/issues/34) for possible fixes.
