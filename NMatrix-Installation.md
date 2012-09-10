@@ -46,6 +46,11 @@ You can now install a newer GCC:
 
     brew install https://raw.github.com/Homebrew/homebrew-dupes/master/gcc.rb
 
+`/usr/bin/gcc` and `/usr/bin/g++` should be symlinks. Point them to the newer version:
+
+    sudo ln -nfs /usr/local/bin/gcc-4.7 /usr/bin/gcc
+    sudo ln -nfs /usr/local/bin/g++-4.7 /usr/bin/g++
+
 #### Compile NMatrix
 
 Clean up any previous attempts to compile:
