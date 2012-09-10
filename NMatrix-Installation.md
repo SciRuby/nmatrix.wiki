@@ -40,6 +40,10 @@ You can now install a newer GCC:
 
 #### Compile NMatrix
 
+Clean up any previous attempts to compile:
+
+    rm -rf tmp
+
 ```bash
 export C_INCLUDE_PATH=/System/Library/Frameworks/Accelerate.framework/Versions/Current/Frameworks/vecLib.framework/Versions/Current/Headers/
 export CPLUS_INCLUDE_PATH=/System/Library/Frameworks/Accelerate.framework/Versions/Current/Frameworks/vecLib.framework/Versions/Current/Headers/
@@ -48,6 +52,6 @@ git clone https://github.com/SciRuby/nmatrix.git
 cd nmatrix
 bundle
 bundle exec rake compile
-bundle exec rake repackage
-gem install pkg/nmatrix-0.0.2.gem
 ```
+
+This will fail. If you open the Makefile - possibly under `tmp/x86_64-darwin11.4.0/nmatrix/1.9.3/Makefile` - you can try replacing the `CC` and `CXX` values with either `clang` and `clang++` or `gcc-4.7` and `g++-4.7`.
