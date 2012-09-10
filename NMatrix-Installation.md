@@ -42,7 +42,7 @@ Otherwise, you will see the following error when compiling:
 
     Error: No developer directory found at /Developer. Run /usr/bin/xcode-select to update the developer directory path.
 
-You can now install a newer GCC:
+You can now install a newer GCC using [this script](https://github.com/SciRuby/nmatrix/blob/master/scripts/mac-brew-gcc.sh) that's part of NMatrix, or use Homebrew below:
 
     brew install https://raw.github.com/Homebrew/homebrew-dupes/master/gcc.rb
 
