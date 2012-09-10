@@ -55,7 +55,7 @@ You can now install a newer GCC:
 
 Clean up any previous attempts to compile:
 
-    rm -rf tmp
+    rake clean
 
 We want to include `cblas.h` but not `clapack.h`. Both are in `/System/Library/Frameworks/Accelerate.framework/Versions/Current/Frameworks/vecLib.framework/Versions/Current/Headers/`, so we can't just set `C_INCLUDE_PATH` and `CPLUS_INCLUDE_PATH`. Instead, create a symlink:
 
@@ -75,4 +75,4 @@ bundle
 bundle exec rake compile
 ```
 
-This will fail. See [#34](https://github.com/SciRuby/nmatrix/issues/34) for possible fixes.
+See [#34](https://github.com/SciRuby/nmatrix/issues/34) if you have any issues.
