@@ -93,10 +93,6 @@ NMatrix supports the standard arithmetic operations on matrices:
     >> a * a       # Component-wise multiplication.
     >> a.mult a    # Matrix multiplication.
 
-FIXME: I think `a.mult` needs to be added as a shortcut.
-
-FIXME2: I think that `a * a` should be matrix multiplication and component-wise multiplication should be another shortcut. (agarie)
-
 ### Shortcuts
 
 [Daniel Carrera](https://github.com/dcarrera) and [Carlos Agarie](https://github.com/agarie) have written some shortcuts for NMatrix and NVector. They are as follows:
@@ -117,8 +113,6 @@ FIXME2: I think that `a * a` should be matrix multiplication and component-wise 
 ### Solving linear systems
 
 FIXME: Talk about how to solve "A x = b", as well as standard decompositions like QR, LU and SVD.
-
-FIXME2: This should be a very simple example and the full API (with an example of each of the decompositions) in a separate page.
 
 ### Advanced features
 
