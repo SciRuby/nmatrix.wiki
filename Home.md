@@ -11,6 +11,7 @@ As we are currently pre-alpha, documentation is a work in progress. If you want 
 * [[NMatrix]]
 * [[NMatrix Installation]]
 * [[External Software]]
+* [[Improvements]]
 
 ## Other SciRuby projects
 
