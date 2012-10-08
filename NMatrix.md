@@ -49,24 +49,8 @@ Matrices need not have only two dimensions:
     # Create a 3D matrix (4 x 4 x 4)
     b = NMatrix.new([4,4,4], 0)
 
-### Simpler constructor for matrices
+In addition, the second parameter to ``NMatrix.new`` can be an array which specifies all the values in the matrix:
 
-Thanks to [Daniel Carrera](https://github.com/dcarrera), we have an in-line constructor that makes creating matrices a very simple and readable operation:
-
-    a = N[ 1,2,3,4 ]             # =>  1.0  2.0  3.0  4.0
-    a = N[ 1,2,3,4, :int32 ]     # =>  1    2    3    4
-    a = N[ [1,2,3], [3,4,5] ]    # =>  1.0  2.0  3.0
-                                       3.0  4.0  5.0
-
-### NVector
-
-NVector is a short-cut for a one-dimensional matrix. In addition, the second parameter to ``NMatrix.new`` can be an array which specifies all the values in the matrix:
-
-    >> x = NVector.new(5, [1,2,3,4,5])
-    >> x.pretty_print
-    1  2  3  4  5
-    => nil
-    
     >> B = NMatrix.new([2,5], [1,2,3,4,5,6,7,8,9,0])
     >> B.pretty_print
     1 2 3 4 5
@@ -80,6 +64,24 @@ If the array of values has fewer elements than the matrix requires, ``NMatrix.ne
     1  2  3  1  2  3
     1  2  3  1  2  3
 
+### Simpler constructor for matrices
+
+Thanks to [Daniel Carrera](https://github.com/dcarrera), we have an in-line constructor that makes creating matrices a very simple and readable operation:
+
+    a = N[ 1,2,3,4 ]             # =>  1.0  2.0  3.0  4.0
+    a = N[ 1,2,3,4, :int32 ]     # =>  1    2    3    4
+    a = N[ [1,2,3], [3,4,5] ]    # =>  1.0  2.0  3.0
+                                       3.0  4.0  5.0
+
+### NVector
+
+NVector is a short-cut for a one-dimensional matrix. 
+
+    >> x = NVector.new(5, [1,2,3,4,5])
+    >> x.pretty_print
+    1  2  3  4  5
+    => nil
+    
 ### Matrix functions and operations (wishlist)
 
 NMatrix supports the standard arithmetic operations on matrices:
@@ -97,40 +99,26 @@ FIXME2: I think that `a * a` should be matrix multiplication and component-wise 
 
 ### Shortcuts
 
-[Daniel Carrera](https://github.com/dcarrera) has written some shortcuts for NMatrix. They are as follows:
+[Daniel Carrera](https://github.com/dcarrera) and [Carlos Agarie](https://github.com/agarie) have written some shortcuts for NMatrix and NVector. They are as follows:
 
     ones(3,3)                    # A 3x3 matrix of ones.
     zeros(4,4) or zeroes(4,4)    # Creates a matrix of zeros with dimensions as parameters.
-    identify(5,5) or eye(5,5)    # A 5x5 identity matrix.
+    identify(5,5) or eye(5,5)    # A 5x5 identity matrix. Only works with NMatrix.
     seq(8)                       # An 8-vector with a sequence of values from (say) 0 o 7.
     rand(6,6)                    # A 6x6 matrix of random values between 0 and 1.
     
-    linspace(0,pi,100)           # To make MATLAB users happy (100 values from 0 to pi).
     indgen(8)                    # To make IDL users happy. Same as `seq(8, :int32)`.
     findgen(8)                   # Same as `seq(8, :float32)`.
     bindgen(8)                   # Same as `seq(8, :byte)`.
     cindgen(8)                   # Same as `seq(8, :complex64)`.
-    
-Functions that reduce the dimensionality of a matrix: NMatrix could borrow an idea from PDL and have two sets of functions:
 
-    sum   vs   sumover
-    avg   vs   average
-    max   vs   maximum
-    min   vs   minimum
-
-Where the long-name versions act over only one dimension and the short-name versions act over an entire matrix. For example:
-
-    >> a = NMatrix.new([3,3], 2)
-    >> sum(a)
-    => 54
-    >> sumover(a).pretty_print
-    18  18  18
-
+    linspace(0, pi, 100)         # A vector of 100 values from 0 to pi, inclusive. Only works with NVector.
 
 ### Solving linear systems
 
 FIXME: Talk about how to solve "A x = b", as well as standard decompositions like QR, LU and SVD.
 
+FIXME2: This should be a very simple example and the full API (with an example of each of the decompositions) in a separate page.
 
 ### Advanced features
 
