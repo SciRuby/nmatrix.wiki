@@ -9,7 +9,7 @@ As we are currently pre-alpha, documentation is a work in progress. If you want 
 ## Table of Contents
 
 * [[NMatrix]]
-* [[NMatrix Installation]]
+* [[Installation]]
 * [[External Software]]
 * [[Improvements]]
 
