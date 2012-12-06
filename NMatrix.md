@@ -99,7 +99,7 @@ NMatrix supports the standard arithmetic operations on matrices:
 
     ones(3,3)                    # A 3x3 matrix of ones.
     zeros(4,4) or zeroes(4,4)    # Creates a matrix of zeros with dimensions as parameters.
-    identify(5,5) or eye(5,5)    # A 5x5 identity matrix. Only works with NMatrix.
+    identity(5,5) or eye(5,5)    # A 5x5 identity matrix. Only works with NMatrix.
     seq(8)                       # An 8-vector with a sequence of values from 0 to 7.
     random(6,6)                  # A 6x6 matrix of random values between 0 and 1.
 
