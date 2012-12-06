@@ -15,7 +15,7 @@ NMatrix makes use of and exposes the CBLAS API included in ATLAS. However, we ha
 
 ## Installation
 
-see [NMatrix Installation](NMatrix Installation) for details about libcblas and libatlas.
+See [[Installation]] for details.
 
 General users: ``gem install nmatrix``
 
@@ -102,6 +102,8 @@ NMatrix supports the standard arithmetic operations on matrices:
     identify(5,5) or eye(5,5)    # A 5x5 identity matrix. Only works with NMatrix.
     seq(8)                       # An 8-vector with a sequence of values from 0 to 7.
     rand(6,6)                    # A 6x6 matrix of random values between 0 and 1.
+
+    column(2)                    # Return the 2nd column of the original matrix. Only works with NMatrix.
     
     indgen(8)                    # To make IDL users happy. Same as `seq(8, :int32)`.
     findgen(8)                   # Same as `seq(8, :float32)`.
