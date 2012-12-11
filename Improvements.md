@@ -25,14 +25,12 @@ We need to improve the supported operations not only in quantity, but they shoul
 
     >> u = NMatrix.ones(2)
     >> 2 * u
-    2 2 2
-    2 2 2
-    2 2 2
+    2 2
+    2 2
     
-    >> u * 3
-    3 3 3
-    3 3 3
-    3 3 3
+    >> u + 3
+    4 4
+    4 4
 
 FIXME: I think `a.mult` needs to be added as a shortcut.
 
