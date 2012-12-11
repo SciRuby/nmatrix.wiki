@@ -4,16 +4,24 @@ We believe that the time for a Ruby science and visualization package has come a
 
 ## Project Status
 
-As we are currently pre-alpha, documentation is a work in progress. If you want to get involved, please drop by our [Google Group](http://groups.google.com/group/sciruby-dev) or our IRC channel, #sciruby. Please note that SciRuby and NMatrix require Ruby 1.9.2 or higher. Individual components may work with Ruby 1.8, but we may not be able to help you if you have trouble.
+If you want to get involved, please drop by our [Google Group](http://groups.google.com/group/sciruby-dev) or our IRC channel, #sciruby at `chat.freenode.net`. Please note that SciRuby and NMatrix require Ruby 1.9.2 or higher. Individual components may work with Ruby 1.8, but we may not be able to help you if you have trouble.
+
+We're working to improve the documentation of the library with tutorials (see our [blog](http://sciruby.com/blog/)) and RDoc comments. The one responsible for this is [@agarie](http://github.com/agarie), so send him an e-mail or look for `agarie` on #sciruby if you want to contribute something.
 
 ## Table of Contents
 
-* [[NMatrix]]
-* [[Installation]]
-* [[External Software]]
-* [[Improvements]]
+* [[NMatrix]] - Contains some general, important points about the library.
+* [[Installation]] - Guidelines about how to install NMatrix.
+* [[External Software]] - Scientific software that can be useful to have in mind.
+* [[Scientific projects in Ruby]] - More projects of interest.
+* [[Improvements]] - A page with possible improvements, ideas, etc.
+
+Obs: "External Software" and "Scientific projects in Ruby" should probably be moved to the SciRuby repository. Also, we should use it a bit more...
 
 ## Other SciRuby projects
 
 * [Statsample](https://github.com/SciRuby/statsample)
 * [Rubyvis](https://github.com/clbustos/rubyvis)
+* [Minimization](
+* [Integration]
+* [Distribution]
