@@ -22,6 +22,6 @@ Obs: "External Software" and "Scientific projects in Ruby" should probably be mo
 
 * [Statsample](https://github.com/SciRuby/statsample)
 * [Rubyvis](https://github.com/clbustos/rubyvis)
-* [Minimization](
-* [Integration]
-* [Distribution]
+* [Minimization](https://github.com/clbustos/minimization)
+* [Integration](https://github.com/clbustos/integration)
+* [Distribution](https://github.com/clbustos/distribution)
