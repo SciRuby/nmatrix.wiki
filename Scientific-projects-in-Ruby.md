@@ -1,4 +1,4 @@
-SciRuby isn't the only project dealing with scientific applications in Ruby. In this page, we'll maintain a list of gems with similar purposes or with a specific goal in mind.
+SciRuby isn't the only project dealing with scientific applications in Ruby. In this page, we'll maintain a list of gems with similar purposes or with a specific goal in mind. Also, we'll include bindings for important projects.
 
 ## Creosote - A Mathematics Package for Ruby
 
@@ -38,4 +38,13 @@ It's also a good alternative when we need some AI algorithm and don't have enoug
 
 [OpenCV](http://opencv.willowgarage.com/wiki/) is an open source library for computer vision with **lots** of features, widely used and well documented. There's a Python API (which I've used and is very good) and I think we should have one as well.
 
+There isn't much documentation and the install process should be improved, but it's a nice and useful gem nonetheless.
+
 [Repository](https://github.com/ruby-opencv/ruby-opencv)
+
+## Ruby-fann
+
+Bindings to use FANN (*Fast Artificial Neural Networks*), a C library that implements multilayer neural networks. If you're into this kind of research, it's very useful.
+
+[Official site](http://ruby-fann.rubyforge.org/)
+[FANN official site](http://leenissen.dk/fann/wp/)
