@@ -1,27 +1,17 @@
 ### Pages to write
 
-This wiki should present lots of simple tutorials: how to do solve linear systems, how to decompose a matrix, how to use NMatrix to write more machine learning algorithms (e.g. k-means, some variant of neural networks), etc.
+We should write "SciRuby guides" to show how to use SciRuby in general. For the moment, while it's hard to create a more complex application using various subprojects (Statsample, NMatrix, distribution, etc), we should leave stuff here.
 
-Also, I think that there should be some explanations about what are dtypes and stypes, what is yale matrix format, etc. Not everyone is acquainted with these things and it'd be great to learn them while browsing NMatrix's wiki.
-
-So...
-
-#### Tutorials
+Also, we should have a `papers` section. I think that when people start using NMatrix for scientific work, we'd have a place to point to the published papers.
 
 - How to solve linear systems.
 - How to decompose a matrix.
-- How to use NVector to write machine learning code, e.g. k-means, neural networks.
-- How to input data from a {mat, csv, tsv, etc} file and store it into a NMatrix.
-
-- What's a dtype? List all of them, explaining one at a time.
-- What's a stype? Same thing.
-- What's yale matrix format? Some links from wikipedia can help, but an explanation envolving NMatrix's implementation is mandatory.
-
-- A `papers` section. I think that when people start using NMatrix for scientific work, we'd have a place to point to the published papers.
+- How to use NVector to write machine learning code, e.g. k-means, neural networks => I'm working on it! (agarie)
+- How to input data from a {mat, csv, tsv, etc} file and store it into a NMatrix => Create a separate gem for this
 
 ### NMatrix and NVector operations
 
-We need to improve the supported operations not only in quantity, but they should be easy to remember and use. Also, working with anything from Integer and Numeric should be extremely straightforward:
+We need to improve the supported operations not only in quantity, but they should be easy to remember and use. 
 
     >> u = NMatrix.ones(2)
     >> 2 * u
