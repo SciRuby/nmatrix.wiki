@@ -12,9 +12,10 @@ We're working to improve the documentation of the library with tutorials (see ou
 
 * [[NMatrix]] - Contains some general, important points about the library.
 * [[Installation]] - Guidelines about how to install NMatrix.
+* [[Roadmap]] - A page with possible improvements, ideas, etc.
+
 * [[External Software]] - Scientific software that can be useful to have in mind.
 * [[Scientific projects in Ruby]] - More projects of interest.
-* [[Improvements]] - A page with possible improvements, ideas, etc.
 
 Obs: "External Software" and "Scientific projects in Ruby" should probably be moved to the SciRuby repository. Also, we should use it a bit more...
 
