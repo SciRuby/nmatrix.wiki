@@ -23,7 +23,6 @@ Follow the instructions below from 10.7.4, with the following alterations:
 2. Change the last uncommented line in the script from `make install` to `sudo make install` - you will need to enter your password when prompted
 
 3. When gcc is installed, you will need to symlink differently:
-
 ```
 sudo ln -nfs /usr/gcc-4.7.2/bin/gcc-4.7.2 /usr/bin/gcc
 sudo ln -nfs /usr/gcc-4.7.2/bin/g++-4.7.2 /usr/bin/g++
@@ -32,7 +31,6 @@ sudo ln -nfs /usr/gcc-4.7.2/bin/g++-4.7.2 /usr/bin/g++
 4. *You will need to recompile ruby with the new gcc* - this is very important!
 
 5. If you are using `ruby-build` or `rbenv-install` and you have an error recompiling ruby with the new compiler, check [this issue](https://github.com/sstephenson/ruby-build/issues/325), you can workaround by commenting out the following lines in the ruby-build script:
-
 ```ruby
 if type clang &>/dev/null; then
   if "${CC:-clang}" -x c /dev/null -E -Wno-error=shorten-64-to-32 &>/dev/null; then
