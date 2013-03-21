@@ -91,7 +91,7 @@ NMatrix supports the standard arithmetic operations on matrices:
     >> a + a       # Component-wise / Matrix addition.
     >> a - a       # Component-wise / Matrix subtraction.
     >> a * a       # Component-wise multiplication.
-    >> a.mult a    # Matrix multiplication.
+    >> a.dot a     # Matrix dot-product multiplication.
 
 ### Shortcuts
 
