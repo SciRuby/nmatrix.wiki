@@ -44,7 +44,7 @@ There isn't much documentation and the install process should be improved, but i
 
 ## Ruby-fann
 
-Bindings to use FANN (*Fast Artificial Neural Networks*), a C library that implements multilayer neural networks. If you're into this kind of research, it's very useful.
+Bindings to use FANN (Fast Artificial Neural Networks), a C library that implements multilayer neural networks. If you're into this kind of research, it's very useful.
 
 [Official site](http://ruby-fann.rubyforge.org/)
 [FANN official site](http://leenissen.dk/fann/wp/)
