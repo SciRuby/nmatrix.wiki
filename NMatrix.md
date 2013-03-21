@@ -23,6 +23,10 @@ SciRuby developers: ``git clone git://github.com/SciRuby/nmatrix.git``
 
 ## Brief Tutorial
 
+### Differences from other matrix libraries
+
+In contrast to ruby's `Matrix` class, and `scipy.matrix`, the `*` operator is used for element-wise multiplication and the [#dot](http://sciruby.com/nmatrix/docs/NMatrix.html#method-i-dot) method for matrix-matrix or matrix-vector multiplication.
+
 ### Creating matrices
 
 Currently, you create NMatrix objects with the ``NMatrix#new`` method. The first parameter is the dimensions of the matrix, and the second parameter contains the initial values. For example, the following creates a 3x4 matrix filled with zeros:
