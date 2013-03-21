@@ -105,7 +105,7 @@ Understanding `dtypes` and `stypes` makes it really simple to create new matrice
 - `values` is the initial value. If it's an integer, it'll be repeated for the size of the matrix. If it's an array and there are less elements than in the matrix, they'll be repeated as much as necessary, and if there are more elements, some will be ignored.
 - `dtype` is used to force how the data is to be stored. If it isn't given, a guess will be made using `values` (optional).
 
-I hope this is all the information necessary for the most common use cases. If you have a suggestion, please use the comments section or post on SciRuby's mailing list.
+I hope this is all the information necessary for the most common use cases. If you have a suggestion, please post on SciRuby's mailing list.
 
 [1]: http://onox.com.br/2012/12/06/how-to-use-nmatrix-shortcuts.html
 [2]: http://www.math.fsu.edu/~marcolli/NotesQlattices1.pdf
