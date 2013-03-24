@@ -5,7 +5,7 @@ We're working to improve the documentation of the library with tutorials (see ou
 ## Table of Contents
 
 * [[Installation]] - Guidelines about how to install NMatrix.
-* [[First steps]] - Contains some general, important points about the library.
+* [[Getting started]] - Contains some general, important points about the library.
 * [[How to create a NMatrix]] - Explains how you can start using NMatrix.
 
 * [[Roadmap]] - A page with possible improvements, ideas, etc.
