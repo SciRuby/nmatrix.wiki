@@ -16,13 +16,6 @@ We're working to improve the documentation of the library with tutorials (see ou
 
 * [[Roadmap]] - A page with possible improvements, ideas, etc.
 
-We have two lists of projects that we should keep an eye on, because they can be ported to Ruby or they already implement some scientific functionality.
-
-* [[External Software]] - Scientific software that can be useful to have in mind.
-* [[Scientific projects in Ruby]] - More projects of interest.
-
-Obs: These two should probably be moved to the SciRuby repository. 
-
 ## Other SciRuby projects
 
 * [Statsample](https://github.com/SciRuby/statsample)
