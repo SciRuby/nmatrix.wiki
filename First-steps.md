@@ -17,15 +17,18 @@ NMatrix makes use of and exposes the CBLAS API included in ATLAS. However, we ha
 
 See [[Installation]] for details.
 
-General users: ``gem install nmatrix``
+Generally, you'd only need `gem install nmatrix`. If you want to install from source:
+```bash
+git clone git://github.com/SciRuby/nmatrix.git
+cd nmatrix
+rake install
+```
 
-SciRuby developers: ``git clone git://github.com/SciRuby/nmatrix.git``
-
-## Brief Tutorial
-
-### Differences from other matrix libraries
+## Differences from other matrix libraries
 
 In contrast to ruby's `Matrix` class, and `scipy.matrix`, the `*` operator is used for element-wise multiplication and the [#dot](http://sciruby.com/nmatrix/docs/NMatrix.html#method-i-dot) method for matrix-matrix or matrix-vector multiplication.
+
+## Brief Tutorial
 
 ### Creating matrices
 
@@ -107,7 +110,8 @@ NMatrix supports the standard arithmetic operations on matrices:
     seq(8)                       # An 8-vector with a sequence of values from 0 to 7.
     random(6,6)                  # A 6x6 matrix of random values between 0 and 1.
 
-    column(2)                    # Return the 2nd column of the original matrix. Only works with NMatrix.
+    row(0)                       # Return the 1st column of the original matrix. Only works with NMatrix.
+    column(2)                    # Return the 3rd column of the original matrix. Only works with NMatrix.
     
     indgen(8)                    # To make IDL users happy. Same as `seq(8, :int32)`.
     findgen(8)                   # Same as `seq(8, :float32)`.
@@ -118,7 +122,11 @@ NMatrix supports the standard arithmetic operations on matrices:
 
 ### Solving linear systems
 
-FIXME: Talk about how to solve "A x = b", as well as standard decompositions like QR, LU and SVD.
+FIXME: How to solve "A x = b"?
+
+### Matrix decomposition
+
+FIXME: How to do standard decompositions (QR, LU, SVD)? It's VERY important to be able to get the SVD of a sparse matrix in lots of data analysis and machine learning applications.
 
 ### Advanced features
 
