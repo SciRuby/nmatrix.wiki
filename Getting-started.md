@@ -1,5 +1,16 @@
 NMatrix is a linear algebra library for Ruby, written mostly in C. It can be used with or without SciRuby, but is part of the SciRuby project. NMatrix was inspired by and based heavily upon NArray, by Masahiro Tanaka.
 
+## Installation
+
+See [[Installation]] for details.
+
+Generally, you'd only need `gem install nmatrix`. If you want to install from source:
+```bash
+git clone git://github.com/SciRuby/nmatrix.git
+cd nmatrix
+rake install
+```
+
 ## Features
 
 In addition to dense matrices, NMatrix supports two types of sparse storage (list-of-list and Yale). We support the following data classes:
@@ -12,17 +23,6 @@ In addition to dense matrices, NMatrix supports two types of sparse storage (lis
 * Ruby objects
 
 NMatrix makes use of and exposes the CBLAS API included in ATLAS. However, we have also written BLAS templates for NMatrix-supported data types that are not included in ATLAS or LAPACK (e.g., rationals).
-
-## Installation
-
-See [[Installation]] for details.
-
-Generally, you'd only need `gem install nmatrix`. If you want to install from source:
-```bash
-git clone git://github.com/SciRuby/nmatrix.git
-cd nmatrix
-rake install
-```
 
 ## Differences from other matrix libraries
 
