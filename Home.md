@@ -10,10 +10,11 @@ We're working to improve the documentation of the library with tutorials (see ou
 
 ## Table of Contents
 
-* [[First steps]] - Contains some general, important points about the library.
 * [[Installation]] - Guidelines about how to install NMatrix.
-* [[Roadmap]] - A page with possible improvements, ideas, etc.
+* [[First steps]] - Contains some general, important points about the library.
 * [[How to create a NMatrix]] - Explains how you can start using NMatrix.
+
+* [[Roadmap]] - A page with possible improvements, ideas, etc.
 
 We have two lists of projects that we should keep an eye on, because they can be ported to Ruby or they already implement some scientific functionality.
 
@@ -25,7 +26,7 @@ Obs: These two should probably be moved to the SciRuby repository.
 ## Other SciRuby projects
 
 * [Statsample](https://github.com/SciRuby/statsample)
+* [Minimization](https://github.com/sciruby/minimization)
+* [Integration](https://github.com/sciruby/integration)
+* [Distribution](https://github.com/sciruby/distribution)
 * [Rubyvis](https://github.com/clbustos/rubyvis)
-* [Minimization](https://github.com/clbustos/minimization)
-* [Integration](https://github.com/clbustos/integration)
-* [Distribution](https://github.com/clbustos/distribution)
