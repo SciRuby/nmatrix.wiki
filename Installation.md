@@ -109,7 +109,7 @@ If that worked, you can install it:
 
 ```sh
 bundle exec rake repackage
-gem install pkg/nmatrix-0.0.2.gem
+gem install pkg/nmatrix-0.0.4.gem
 ```
 
 See [#34](https://github.com/SciRuby/nmatrix/issues/34) if you have any issues.
