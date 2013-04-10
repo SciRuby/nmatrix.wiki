@@ -12,6 +12,8 @@ gem install nmatrix
 ```
 [thanks to [Eric MacAdie](http://www.macadie.net/2012/07/31/installing-nmatrix-from-sciruby/)]
 
+Note from developers: We're actually really surprised this worked. GSL provides a different CBLAS than ATLAS, and they should not be compatible. If you have trouble with these instructions, see if you can find `libcblas.so` and make a symbolic link to that one instead.
+
 ## Mac OS X
 
 ### Lion 10.8.2
