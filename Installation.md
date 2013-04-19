@@ -10,6 +10,18 @@ sudo ln -s /usr/lib/libgslcblas.so.0.0.0 /usr/lib/libcblas.so
 sudo ln -s /usr/lib/atlas-base/libatlas.so.3gf.0 /usr/lib/libatlas.so
 gem install nmatrix
 ```
+If you got error in gem install, it maybe cause by a locale bug, please try:
+```bash
+LANG="en_US" gem install nmatrix
+```
+
+If you have compile link head error, please check the libcblas.so, libatlas.so and cblas.h atlas.h file
+with apt-file tool
+```bash
+apt-file search xxx.h
+```
+In some case, you have to `ln -s` with proper path
+
 [thanks to [Eric MacAdie](http://www.macadie.net/2012/07/31/installing-nmatrix-from-sciruby/)]
 
 Note from developers: We're actually really surprised this worked. GSL provides a different CBLAS than ATLAS, and they should not be compatible. If you have trouble with these instructions, see if you can find `libcblas.so` and make a symbolic link to that one instead.
