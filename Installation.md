@@ -128,7 +128,7 @@ gem install pkg/nmatrix-0.0.4.gem
 
 If you receive an error similar to the following when trying to `require` the library:
 
-```
+```ruby
 $ irb
 > require 'nmatrix'
 LoadError: dlopen(...):
