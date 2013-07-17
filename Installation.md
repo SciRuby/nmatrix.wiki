@@ -119,11 +119,11 @@ bundle
 bundle exec rake compile
 ```
 
-If that worked, you can install it:
+If that worked, you can install it (`N` is the current version number):
 
 ```sh
 bundle exec rake repackage
-gem install pkg/nmatrix-0.0.4.gem
+gem install pkg/nmatrix-0.0.N.gem
 ```
 
 If you receive an error similar to the following when trying to `require` the library:
@@ -138,7 +138,7 @@ Symbol not found: _clapack_cgetrf
 Try to install the gem with the option `--with-lapacklib`:
 
 ```
-gem install pkg/nmatrix-0.0.4.gem -- --with-lapacklib
+gem install pkg/nmatrix-0.0.N.gem -- --with-lapacklib
 ```
 
 See [#34](https://github.com/SciRuby/nmatrix/issues/34) if you have any issues.
