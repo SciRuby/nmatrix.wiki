@@ -93,12 +93,14 @@ NVector is a short-cut for a one-dimensional matrix.
 
 NMatrix supports the standard arithmetic operations on matrices:
 
-    >> a = NMatrix.new([3,3], 2)
-    >>
-    >> a + a       # Component-wise / Matrix addition.
-    >> a - a       # Component-wise / Matrix subtraction.
-    >> a * a       # Component-wise multiplication.
-    >> a.dot a     # Matrix dot-product multiplication.
+    # a = NMatrix.new([3,3], 2)
+    
+    a + a       # Element-wise / Matrix addition.
+    a - a       # Element-wise / Matrix subtraction.
+    a ** 3      # Element-wise exponentiation.
+    a / 2       # Element-wise division.
+    a * a       # Element-wise multiplication.
+    a.dot a     # Matrix dot-product multiplication.
 
 ### Shortcuts
 
