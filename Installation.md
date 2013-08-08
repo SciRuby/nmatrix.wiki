@@ -2,29 +2,67 @@
 
 ### Ubuntu
 
-#### Verified to work on versions 12.04 (precise)
+#### version 13.04 (raring) and NMatrix 0.0.5
 
 ```bash
-sudo apt-get install libatlas-dev libatlas3gf-base
-sudo ln -s /usr/lib/libgslcblas.so.0.0.0 /usr/lib/libcblas.so
-sudo ln -s /usr/lib/atlas-base/libatlas.so.3gf.0 /usr/lib/libatlas.so
-gem install nmatrix
-```
-If you got error in gem install, it maybe cause by a locale bug, please try:
-```bash
-LANG="en_US" gem install nmatrix
+sudo apt-get install libatlas-base-dev
+sudo apt-get --purge remove liblapack-dev liblapack3 liblapack3gf
+export CPLUS_INCLUDE_PATH=/usr/include/atlas
+export C_INCLUDE_PATH=/usr/include/atlas
+gem install nmatrix # or "sudo gem install nmatrix" if you have a system-wide ruby
 ```
 
-If you have compile link head error, please check the libcblas.so, libatlas.so and cblas.h atlas.h file
-with apt-file tool
+The order here can make a difference if you have libraries that depend on liblapack installed (e.g. R or numpy).  We install the atlas packages first because they will typically satisfy the dependencies of these packages.  The environment variables are critical for compilation, but you only need them present during compilation.
+
+If you are getting compile or runtime errors, you may want verify that you have no lapack libraries installed.  Just run the following command (may need to install aptitude "sudo apt-get install aptitude"):
+
+```bash
+# this command should return *NOTHING*!  Uninstall any packages it may return
+aptitude search lapack | grep '^i'
+```
+
+Explanation: If you have the liblapack or liblapack-dev packages installed then your compilation (or runtime) will fail because Ubuntu gives preference to clapack.h or the associated .so from liblapack and it doesn't have all the functions necessary for nmatrix to function.  So, if you get an error related to  **clapack_dgetrf**, then it's probably because you still have liblapack installed (both the dev and binary need to be uninstalled)!
+
+##### Tuning your Blas/Lapack (optional)
+
+Follow [these instructions](http://sciruby.com/docs/installation/atlas.html).  Additional notes:
+
+* You should be **inside** the outputatlas directory when you run the big configure command.
+* 'make install' will fail, so you will need to manually copy over the lib files and make softlinks as directed in link.
+* Make sure to adjust your CPLUS_INCLUDE_PATH and C_INCLUDE_PATH accordingly for compilation of nmatrix.
+* Make sure you do not have liblapack deb packages installed, as discussed above.
+
+##### Compiling from source
+
+Assuming you have ATLAS installed (and no lapack packages) as shown above:
+
+```bash
+git clone https://github.com/SciRuby/nmatrix.git 
+# or "git clone git@github.com:SciRuby/nmatrix.git" if you have push privileges
+cd nmatrix
+gem install bundler  # if you don't already have it
+bundle install
+export CPLUS_INCLUDE_PATH=/usr/include/atlas  # or wherever your atlas .h files are
+export C_INCLUDE_PATH=/usr/include/atlas   # or wherever your atlas .h files are
+bundle exec rake compile  # 'clobber' or 'clean' also useful # expect lots of warnings
+bundle exec rake spec  # ... => 561 examples, 3 failures, 26 pending
+bundle exec ruby -I lib -S irb  # to play around interactively
+```
+
+_Validated on ruby 2.0.0-p195 and 1.9.3-p429, 2013-08-08 for nmatrix v0.0.5-37-g0651c75_
+
+##### troubleshooting
+
+The above instructions *should* work without fail.  If they don't, [email me](https://github.com/jtprince) and I'll update them for the current Ubuntu version and current nmatrix.
+
+Advice that has been helpful in the past:
+* Some errors may be squelched by setting your locale: LANG="en_US" gem install nmatrix
+* If you have compile link head error, please check the libcblas.so, libatlas.so and cblas.h atlas.h file
+with apt-file tool:
 ```bash
 apt-file search xxx.h
 ```
-In some case, you have to `ln -s` with proper path
-
-[thanks to [Eric MacAdie](http://www.macadie.net/2012/07/31/installing-nmatrix-from-sciruby/)]
-
-Note from developers: We're actually really surprised this worked. GSL provides a different CBLAS than ATLAS, and they should not be compatible. If you have trouble with these instructions, see if you can find `libcblas.so` and make a symbolic link to that one instead.
+Then `ln -s` with proper path.
 
 ## Mac OS X
 
