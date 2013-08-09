@@ -26,9 +26,9 @@ Also, take a look at:
 
 ## The Basics
 
-NMatrix's main object is the homogeneous multidimensional array. It is a table
-of elements (usually numbers), all of the same type, indexed by a tuple of
-positive integers. In NMatrix dimensions are called _axes_. The number of axes is
+An NMatrix is a homogeneous multidimensional array. It is a table of elements
+(usually numbers), all of the same type, indexed by a tuple of positive
+integers. In NMatrix dimensions are called _axes_. The number of axes is
 _rank_.  For example, the coordinates of a point in 3D space [1, 2, 1] is an
 array of rank 1, because it has one axis. That axis has a length of 3. In
 example pictured below, the ruby Array has rank 2 (it is 2-dimensional). The
@@ -129,5 +129,5 @@ Once we have an array we can take a look at its attributes:
   => 8
 ```
 
-[[ Work in progress ]]
+[[[ Work in progress ]]]
 
