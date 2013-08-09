@@ -36,7 +36,6 @@ first dimension (axis) has a length of 2, the second dimension has a length of
 3.
 
 ```ruby
-```ruby
 # an array of rank 1 -- it has only one axis
 [1, 2, 1]          # plain ol' ruby Array
 N[1, 2, 1]         # an NMatrix
