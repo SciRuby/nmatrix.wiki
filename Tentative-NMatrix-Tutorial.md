@@ -90,8 +90,7 @@ You should be able to type in every code block in this document from here on and
 
 >> b = N[6, 7, 8]
 >> b.pp
-    # FIX: this should be giving something intelligible like [6, 7, 8], 
-    # but is currently giving a less useful response
+=> [6, 7, 8]
 >> #<NMatrix:0x007fec8d777780 shape:[3] dtype:int32 stype:dense>
 >> b.class
 => NMatrix
@@ -102,12 +101,13 @@ You should be able to type in every code block in this document from here on and
 There are several ways to create NMatrix objects.
 
 ```ruby
->> a = N[2,3,4]
+>> a = N[[2,3,4]]
 >> a.dtype
 => :int32
->> b = N[1.2, 3.5, 5.1]
+>> b = N[[1.2, 3.5, 5.1]]
 >> b.dtype
 => :float64
+>> c = N[[2],[3],[4]] # same result as N[[2,3,4]].transpose
 ```
 
 The simplest is using the *N[ ]* method.  It understands arrays of arrays and will correctly deduce the correct type of the NMatrix (based on the element with highest typecode).
@@ -116,7 +116,9 @@ The simplest is using the *N[ ]* method.  It understands arrays of arrays and wi
 >> b = NMatrix[ [1.5, 2, 3], [4, 5, 6] ] 
 ```
 
-Once we have an array we can take a look at its attributes:
+Note that even when creating vectors, the number of opening brackets controls the dimensionality. A vector created with `N[1,2,3]` will have no orientation; but `N[[1,2,3]]` will be a row vector, and `N[[1],[2],[3]]` will be a column vector.
+
+Once we have a matrix we can take a look at its attributes:
 
 ```ruby
   >> b.dim
@@ -130,4 +132,3 @@ Once we have an array we can take a look at its attributes:
 ```
 
 [[[ Work in progress ]]]
-
