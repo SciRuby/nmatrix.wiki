@@ -29,17 +29,17 @@ Also, take a look at:
 An NMatrix is a homogeneous multidimensional array. It is a table of elements
 (usually numbers), all of the same type, indexed by a tuple of positive
 integers. In NMatrix dimensions are called _axes_. The number of axes is
-_rank_.  For example, the coordinates of a point in 3D space [1, 2, 1] is an
-array of rank 1, because it has one axis. That axis has a length of 3. In
-example pictured below, the ruby Array has rank 2 (it is 2-dimensional). The
+_dim_.  For example, the coordinates of a point in 3D space [1, 2, 1] is an
+array of dim 1, because it has one axis. That axis has a length of 3. In
+example pictured below, the ruby Array has dim 2 (it is 2-dimensional). The
 first dimension (axis) has a length of 2, the second dimension has a length of
 3.
 
 ```ruby
-# an array of rank 1 -- it has only one axis
+# an array of dim 1 -- it has only one axis
 [1, 2, 1]          # plain ol' ruby Array
 N[1, 2, 1]         # an NMatrix
-# an array of rank 2 -- has 3 columns and 2 rows.
+# an array of dim 2 -- has 3 columns and 2 rows.
 [[1, 0, 0],        # the plain ol' ruby Array of two arrays
 [0, 1, 2]] 
 N[[1, 0, 0], [0, 1, 2]]  # as an NMatrix
@@ -48,7 +48,7 @@ N[[1, 0, 0], [0, 1, 2]]  # as an NMatrix
 Key attributes of an NMatrix are:
 
 __NMatrix#dim__<br/>
-the number of axes (dimensions) of the array.  Often referred to as 'rank'.
+the number of axes (dimensions) of the array.
 
 __NMatrix#shape__<br/>
 A matrix with _m_ number of rows and _n_ number of columns will have a shape (m,n).  The right-most number changes most rapidly while traversing the array (like Matlab, Numpy, and ruby Arrays of Arrays and opposite FORTRAN and PDL).
