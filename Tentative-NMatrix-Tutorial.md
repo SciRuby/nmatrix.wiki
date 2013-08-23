@@ -24,6 +24,12 @@ Also, take a look at:
 * SciRuby(http://sciruby.com/) for additional scientific tools with growing
   NMatrix compatibility
 
+## Rules for Editing
+
+1. Follow the [Tentative NumPy Tutorial](http://www.scipy.org/Tentative_NumPy_Tutorial) as closely as possible.
+2. Aim to implement similar *functionality*, but in a ruby-ish way.
+3. Make a note on the wiki if something needs to be implemented to provide a particular functionality.  Then, ideally, go and implement it and update the wiki.
+
 ## The Basics
 
 An NMatrix is a homogeneous multidimensional array. It is a table of elements
