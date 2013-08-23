@@ -12,7 +12,7 @@ Before reading this tutorial you should know a bit of Ruby. If you would like to
 You may find these useful for plotting:
 
 * [rubyvis](http://rubyvis.rubyforge.org/)
-* [d3rb](https://github.com/zuhao/d3rb) [in progress]
+* [plotrb](https://github.com/zuhao/plotrb) [in progress]
 * [scruffy](http://scruffy.rubyforge.org/)
 * plot with R using [rserve](https://github.com/clbustos/Rserve-Ruby-client)
 * the [gnuplot](https://github.com/rdp/ruby_gnuplot) gem 
