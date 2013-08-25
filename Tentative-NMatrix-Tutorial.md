@@ -68,7 +68,7 @@ and yale is for working with sparse arrays.  List is less frequently used.
 
 [NOTE: .itemsize and .size have no real equivalent right now.  Also, access to underlying data (.data in numpy) is not well-defined]
 
-## An example
+### An example
 
 You should be able to type in every code block in this document from here on and duplicate these results.  Some output lines are omitted for brevity.  The 'pp' method is short for 'pretty\_print' and will often be used to display the NMatrix object.
 
@@ -102,7 +102,7 @@ You should be able to type in every code block in this document from here on and
 => NMatrix
 ```
 
-## NMatrix Creation
+### NMatrix Creation
 
 There are several ways to create NMatrix objects.
 
@@ -136,5 +136,61 @@ Once we have a matrix we can take a look at its attributes:
   >> b.element_size
   => 8
 ```
+
+### Printing Arrays
+
+### Basic Operations
+
+### Universal Methods
+
+### Indexing, Slicing and Iterating
+
+## Shape Manipulation
+
+### Changing the shape of an array
+
+### Stacking together different arrays
+
+### Splitting one array into several smaller ones
+
+## Copies and Views
+
+### No Copy at All
+
+### View or Shallow Copy
+
+### Deep Copy
+
+### Functions and Methods Overview
+
+## Less Basic
+
+### Broadcasting rules
+
+## Fancy indexing and index tricks
+
+### Indexing with Arrays of Indices
+
+### Indexing with Boolean Arrays
+
+### The ix_() function
+
+### Indexing with strings
+
+### Linear Algebra
+
+### Simple Array Operations
+
+### Indexing: Comparing Matrices and 2D Arrays
+
+### Tricks and Tips
+
+### "Automatic" Reshaping
+
+### Vector Stacking
+
+### Histograms
+
+## References
 
 [[[ Work in progress ]]]
