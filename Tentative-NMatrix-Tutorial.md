@@ -141,6 +141,23 @@ Once we have a matrix we can take a look at its attributes:
 
 ### Basic Operations
 
+Arithmetic operations on NMatrix objects apply elementwise.  A new NMatrix is created and filled with the result.
+
+```ruby
+ >> a = N[20.0,30.0,40.0,50.0]
+ => [20.0, 30.0, 40.0, 50.0 shape:[4] dtype:float64 stype:dense>
+ >> b = N.seq [4]
+ => [0, 1, 2, 3 shape:[4] dtype:int32 stype:dense> 
+ >> c = a-b
+ => [20.0, 29.0, 38.0, 47.0 shape:[4] dtype:float64 stype:dense>
+ >> b**2
+ => [0, 1, 4, 9 shape:[4] dtype:int32 stype:dense>
+ >> a.map{|e| Math.sin(e)} * 10
+ => [9.129452507276277, -9.880316240928618, 7.451131604793488, -2.6237485370392877 shape:[4] dtype:float64 stype:dense>
+ >> a < 35
+ => [true, true, false, false shape:[4] dtype:object stype:dense> 
+```
+
 ### Universal Methods
 
 ### Indexing, Slicing and Iterating
