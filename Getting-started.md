@@ -35,7 +35,6 @@ In contrast to ruby's `Matrix` class, and `scipy.matrix`, the `*` operator is us
 Currently, you create NMatrix objects with the ``NMatrix#new`` method. The first parameter is the dimensions of the matrix, and the second parameter contains the initial values. For example, the following creates a 3x4 matrix filled with zeros:
 
     >> n = NMatrix.new( [3, 4], 0)
-    >> n.pretty_print
     0  0  0  0
     0  0  0  0
     0  0  0  0
@@ -44,7 +43,6 @@ Currently, you create NMatrix objects with the ``NMatrix#new`` method. The first
 If the first parameter is an integer, ``NMatrix.new`` returns a square matrix.
 
     >> n = NMatrix.new( 4, 0)   # Same as NMatri.new( [4,4], 0 )
-    >> n.pretty_print
     0  0  0  0
     0  0  0  0
     0  0  0  0
@@ -59,14 +57,12 @@ Matrices need not have only two dimensions:
 In addition, the second parameter to ``NMatrix.new`` can be an array which specifies all the values in the matrix:
 
     >> B = NMatrix.new([2,5], [1,2,3,4,5,6,7,8,9,0])
-    >> B.pretty_print
     1 2 3 4 5
     6 7 8 9 0
 
 If the array of values has fewer elements than the matrix requires, ``NMatrix.new`` will repeat the array as many times as required:
 
     >> q = NMatrix.new([3,6], [1,2,3])
-    >> q.pretty_print
     1  2  3  1  2  3
     1  2  3  1  2  3
     1  2  3  1  2  3
@@ -85,7 +81,6 @@ Thanks to [Daniel Carrera](https://github.com/dcarrera), we have an in-line cons
 NVector is a short-cut for a one-dimensional matrix. 
 
     >> x = NVector.new(5, [1,2,3,4,5])
-    >> x.pretty_print
     1  2  3  4  5
     => nil
     
@@ -135,7 +130,6 @@ FIXME: How to do standard decompositions (QR, LU, SVD)? It's VERY important to b
 NMatrix supports several data types. NMatrix will try to guess the dtype based on the first initial value you provide (e.g., NMatrix.new(4, [0.0, 1]) will be :float32), but you can choose to provide a dtype in addition to or in lieu of initial values:
 
     >> n = NMatrix.new(4, [0,1], :rational128)
-    >> n.pretty_print
     0/1  1/1  0/1  1/1
     0/1  1/1  0/1  1/1
     0/1  1/1  0/1  1/1
