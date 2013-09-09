@@ -2,7 +2,6 @@ Let's start with the simplest thing possible: to create a NMatrix from an array 
 
 	>> m = N[ [2, 3, 4], [7, 8, 9] ]
 	=> #<NMatrix:0x007f8e121b6cf8shape:[2,3] dtype:int32 stype:dense> 
-	>> m.pp
 	  [2, 3, 4]
 	  [7, 8, 9]
 	=> nil 
@@ -28,7 +27,7 @@ They're very valuable when you know the kind of data you're going to use beforeh
 
 To create a matrix with a specific `dtype`, you can use `#new` or one of the various [shortcuts that I've already talked about][1]. Some examples:
 
-	>> NMatrix.new([2, 3], [0, 1, 2, 3, 4, 5], :int64).pp
+	>> NMatrix.new([2, 3], [0, 1, 2, 3, 4, 5], :int64)
 	  [0, 1, 2]
 	  [3, 4, 5]
 	=> nil 
@@ -37,7 +36,7 @@ Here the first parameter is an array representing the dimension of the matrix (2
 
 If there are less values than the number of element in the matrix, they will be repeated as much as necessary.
 
-	>> NMatrix.new([2, 3], [1, 7]).pp
+	>> NMatrix.new([2, 3], [1, 7])
 	  [1, 7, 1]
 	  [7, 1, 7]
 	=> nil 
@@ -49,7 +48,7 @@ For complex and rational matrices, you must use Ruby's `Complex` and `Rational` 
 	>> values
 	=> [(0/1), (1/7), (2/7), (3/7), (4/7), (5/7)] 
 
-	>> NMatrix.new([2, 3], values, :rational64).pp
+	>> NMatrix.new([2, 3], values, :rational64)
 	  [(0/1), (1/7), (2/7)]
 	  [(3/7), (4/7), (5/7)]
 	=> nil
@@ -59,7 +58,7 @@ For complex and rational matrices, you must use Ruby's `Complex` and `Rational` 
 	>> values
 	=> [(0+0i), (1+2i), (2+4i), (3+6i), (4+8i), (5+10i)] 
 	
-	>> NMatrix.new([2, 3], values, :complex64).pp
+	>> NMatrix.new([2, 3], values, :complex64)
 	  [(0.0+0.0i), (1.0+2.0i), (2.0+4.0i)]
 	  [(3.0+6.0i), (4.0+8.0i), (5.0+10.0i)]
 	=> nil
