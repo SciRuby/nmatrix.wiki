@@ -201,8 +201,6 @@ By default, these operations are applied over the first dimension of the NMatrix
  => [6, 22, 38 shape:[3,1] dtype:int32 stype:dense> 
 ```
 
-```
-
 
 ### Universal Methods
 
