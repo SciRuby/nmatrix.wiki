@@ -157,6 +157,52 @@ Arithmetic operations on NMatrix objects apply elementwise.  A new NMatrix is cr
  >> a < 35
  => [true, true, false, false shape:[4] dtype:object stype:dense> 
 ```
+Unlike in many matrix languages, the product operator * operates elementwise on NMatrix objects.  The matrix product can be performed using the `dot` function.
+```ruby
+ >> a = N[[1,1], [0,1]]
+ >> b = N[[2,0], [3,4]]
+ >> a*b
+ => [2, 0, 0, 4 shape:[2,2] dtype:int32 stype:dense>
+ >> a.dot b
+ => [5, 4, 3, 4 shape:[2,2] dtype:int32 stype:dense> 
+```
+_TODO: `+=` type operators_
+
+When operating with NMatrix objects of different types, the type of the resulting array corresponds to the more general or precise one (a behavior known as upcasting).
+```ruby
+ >> a = NVector.ones(3, :int32)
+ >> b = NVector.linspace(0, Math::PI, 3)
+ >> b.dtype
+ => :float64
+ >> c = a+b
+ => [1.0, 2.5707963267948966, 4.141592653589793 shape:[1,3] dtype:float64 stype:dense>
+ >> d = c*Complex(0,1)
+ => [(0.0+1.0i), (0.0+2.5707963267948966i), (0.0+4.141592653589793i) shape:[1,3] dtype:complex128 stype:dense>
+```
+
+Many unary options, such as computing the sum of all the elements in the NMatrix, are implemented as methods of the `NMatrix` class.
+```ruby
+ >> a = N.random([2,3])
+ => [0.5441637193570046, 0.8916235693579796, 0.7244554237682101, 0.6617806999277982, 0.5792396150088834, 0.7118546436543527 shape:[2,3] dtype:float64 stype:dense
+ >> a.sum
+ => [1.2059444192848028, 1.4708631843668631, 1.4363100674225628 shape:[1,3] dtype:float64 stype:dense> 
+ >> a.min
+ => [0.5441637193570046, 0.5792396150088834, 0.7118546436543527 shape:[1,3] dtype:float64 stype:dense> 
+ >> a.max
+ => [0.6617806999277982, 0.8916235693579796, 0.7244554237682101 shape:[1,3] dtype:float64 stype:dense> 
+```
+By default, these operations are applied over the first dimension of the NMatrix.  However, by specifying an optional parameter, you can apply an operation over the specified dimension of an NMatrix:
+```ruby
+ >> b = N.indgen([3,4])
+ => [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 shape:[3,4] dtype:int32 stype:dense> 
+ >> b.sum(0)
+ => [12, 15, 18, 21 shape:[1,4] dtype:int32 stype:dense> 
+ >> b.sum(1)
+ => [6, 22, 38 shape:[3,1] dtype:int32 stype:dense> 
+```
+
+```
+
 
 ### Universal Methods
 
