@@ -166,7 +166,7 @@ Unlike in many matrix languages, the product operator * operates elementwise on 
  >> a.dot b
  => [5, 4, 3, 4 shape:[2,2] dtype:int32 stype:dense> 
 ```
-_TODO: `+=` type operators_
+_TODO: `+=`-like operators_
 
 When operating with NMatrix objects of different types, the type of the resulting array corresponds to the more general or precise one (a behavior known as upcasting).
 ```ruby
