@@ -2,7 +2,13 @@
 
 ### Ubuntu
 
-#### version 13.04 (raring) and NMatrix 0.0.5
+#### version 13.04 (raring) and NMatrix 0.0.9
+```bash
+sudo apt-get install libatlas-base-dev
+sudo apt-get --purge remove liblapack-dev liblapack3 liblapack3gf
+gem install nmatrix # or "sudo gem install nmatrix" if you have a system-wide ruby
+```
+#### version 12.04 (precise) with any NMatrix or version 13.04 (raring) and NMatrix < 0.0.9
 
 ```bash
 sudo apt-get install libatlas-base-dev
