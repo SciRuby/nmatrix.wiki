@@ -8,7 +8,6 @@ We're working to improve the documentation of the library with tutorials (see ou
 * [[Getting started]] - Contains some general, important points about the library.
 * [[How to create an NMatrix]] - Explains how you can start using NMatrix.
 * [[Tentative NMatrix Tutorial]] - A guide on how to be able to do simple (or not so much) things with NMatrix.
-* [[Roadmap]] - A page with possible improvements, ideas, etc.
 
 ## Other SciRuby projects
 
