@@ -76,7 +76,11 @@ Thanks to [Daniel Carrera](https://github.com/dcarrera), we have an in-line cons
     a = N[ [1,2,3], [3,4,5] ]    # =>  1.0  2.0  3.0
                                        3.0  4.0  5.0
 
-Note that `N[1,2,3,4]` will create a "dimensionless" (technically 1-dimensional) vector. We advise creating either a row vector, `N[[1,2,3,4]]` or a column vector, `N[[1],[2],[3],[4]]` or `N[[1,2,3,4]].transpose`.
+Note that `N[1,2,3,4]` will create a "dimensionless" (technically 1-dimensional) vector. We advise creating a vector with the same dimensionality as the matrices you're working with. For two dimensions:
+
+    N[ [1,2,3,4] ] # row vector
+    N[ [1],[2],[3],[4] ] # column vector
+    N[ [1,2,3,4] ].transpose # column vector
 
 ### One-dimensional matrices
 
