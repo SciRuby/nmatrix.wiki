@@ -11,8 +11,4 @@ We're working to improve the documentation of the library with tutorials (see ou
 
 ## Other SciRuby projects
 
-* [Statsample](https://github.com/SciRuby/statsample)
-* [Minimization](https://github.com/sciruby/minimization)
-* [Integration](https://github.com/sciruby/integration)
-* [Distribution](https://github.com/sciruby/distribution)
-* [Rubyvis](https://github.com/clbustos/rubyvis)
+For a list, see [http://github.com/SciRuby/sciruby/wiki/].
