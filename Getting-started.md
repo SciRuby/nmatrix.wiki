@@ -42,7 +42,7 @@ Currently, you create NMatrix objects with the ``NMatrix#new`` method. The first
 
 If the first parameter is an integer, ``NMatrix.new`` returns a square matrix.
 
-    >> n = NMatrix.new( 4, 0)   # Same as NMatri.new( [4,4], 0 )
+    >> n = NMatrix.new( 4, 0)   # Same as NMatrix.new( [4,4], 0 )
     0  0  0  0
     0  0  0  0
     0  0  0  0
@@ -71,24 +71,29 @@ If the array of values has fewer elements than the matrix requires, ``NMatrix.ne
 
 Thanks to [Daniel Carrera](https://github.com/dcarrera), we have an in-line constructor that makes creating matrices a very simple and readable operation:
 
-    a = N[ 1,2,3,4 ]             # =>  1.0  2.0  3.0  4.0
-    a = N[ 1,2,3,4, :int32 ]     # =>  1    2    3    4
+    a = N[ [1,2,3,4] ]             # =>  [ [1.0  2.0  3.0  4.0] ]
+    a = N[ [1,2,3,4], dtype: :int32 ]     # =>  [ [1    2    3    4] ]
     a = N[ [1,2,3], [3,4,5] ]    # =>  1.0  2.0  3.0
                                        3.0  4.0  5.0
 
-### NVector
+Note that `N[1,2,3,4]` will create a "dimensionless" (technically 1-dimensional) vector. We advise creating either a row vector, `N[[1,2,3,4]]` or a column vector, `N[[1],[2],[3],[4]]` or `N[[1,2,3,4]].transpose`.
 
-NVector is a short-cut for a one-dimensional matrix. 
+### One-dimensional matrices
 
-    >> x = NVector.new(5, [1,2,3,4,5])
-    1  2  3  4  5
-    => nil
+One-dimensional matrices aren't really one-dimensional. They are _n_-dimensional, but _n_-1 of their dimensions are length 1.
+
+Here's how you create vectors with different orientations:
+
+    >> x = NMatrix.new([4], [1,2,3,4]) # no orientation (dimensionless/1-dimensional)
+    >> x = NMatrix.new([4,1], [1,2,3,4]) # column vector in two dimensions (4 rows, 1 column)
+    >> x = NMatrix.new([1,4], [1,2,3,4]) # row vector in two dimensions (1 row, 4 columns)
+    >> x = NMatrix.new([4,1,1], [1,2,3,4]) # column vector in three dimensions (4 rows, 1 column, 1 layer)
     
-### Matrix functions and operations (wishlist)
+### Matrix functions and operations
 
 NMatrix supports the standard arithmetic operations on matrices:
 
-    # a = NMatrix.new([3,3], 2)
+    # a = NMatrix.new([3,3], 2) # 3x3 matrix containing all 2's
     
     a + a       # Element-wise / Matrix addition.
     a - a       # Element-wise / Matrix subtraction.
@@ -99,7 +104,7 @@ NMatrix supports the standard arithmetic operations on matrices:
 
 ### Shortcuts
 
-[Daniel Carrera](https://github.com/dcarrera) and [Carlos Agarie](https://github.com/agarie) have written some shortcuts for NMatrix and NVector. They are as follows:
+There are several shortcuts for creating NMatrix objects. They are as follows:
 
     ones(3,3)                    # A 3x3 matrix of ones.
     zeros(4,4) or zeroes(4,4)    # Creates a matrix of zeros with dimensions as parameters.
@@ -119,33 +124,53 @@ NMatrix supports the standard arithmetic operations on matrices:
 
 ### Solving linear systems
 
-FIXME: How to solve "A x = b"?
+For now, the best way is probably to use `NMatrix::LAPACK::clapack_gesv`, which is the Ruby-exposed API for ATLAS's CLAPACK implementation of SGESV/DGESV/CGESV/ZGESV.
 
-### Matrix decomposition
+FIXME: Needs documentation (and a spec)
 
-FIXME: How to do standard decompositions (QR, LU, SVD)? It's VERY important to be able to get the SVD of a sparse matrix in lots of data analysis and machine learning applications.
+### Matrix Decomposition
+
+Here is LU decomposition (using CLAPACK):
+
+    n = NMatrix.new(3, [4,9,2,3,5,7,8,1,6], dtype: :float64)
+    lu = n.factorize_lu # the result are the Lower and Upper components stored in a single matrix
+    
+There are multiple methods for singular value decomposition, all of which use LAPACK instead of CLAPACK -- so they should work even if you haven't installed your own ATLAS (e.g., on Mac OS X):
+
+    u, sigma, v_transpose = n.gesvd # LAPACK's GESVD function
+    u, sigma, v_transpose = n.gesdd # Divide-and-conquer strategy
+
+You can also do eigenvalue decomposition using `NMatrix::LAPACK::lapack_geev`. See the specs for an example.
+
+Some of these functions still need NMatrix instance methods. Please consider contributing one!
 
 ### Advanced features
 
 NMatrix supports several data types. NMatrix will try to guess the dtype based on the first initial value you provide (e.g., NMatrix.new(4, [0.0, 1]) will be :float32), but you can choose to provide a dtype in addition to or in lieu of initial values:
 
-    >> n = NMatrix.new(4, [0,1], :rational128)
+    >> n = NMatrix.new(4, [0,1], dtype: :rational128)
     0/1  1/1  0/1  1/1
     0/1  1/1  0/1  1/1
     0/1  1/1  0/1  1/1
     0/1  1/1  0/1  1/1
-    >> m = NMatrix.new(4, :int64)  # no initialization of values
+    >> m = NMatrix.new(4, dtype: :int64)  # Caution! No initialization of contents. Example output:
+                  8,  140642513449760,  0,                0
+                  0,                0,  0,                0
+                  0,                0,  0,  140642505889952
+    140642512627712,      -4294967290,  1,  140734747434816
+    >> m = NMatrix.new(4, dtype: :rational128) # not recommended (but allowed)
+    >> m = NMatrix.new(4) # 4x4 Ruby :object matrix containing only nil
 
 The storage type (stype) can also be specified, prior to the dimension argument. However, with sparse storage formats, initial values don’t make sense, and these matrices will contain zeros by default.
 
     # empty list-of-lists-of-lists 4x3x4 matrix
-    n = NMatrix.new(:list, [4,3,4], :int64)
+    n = NMatrix.new([4,3,4], dtype: :int64, stype: :list)
     
     # Ruby objects in a 'Yale' sparse matrix
-    m = NMatrix.new(:yale, [5,4], :object)
+    m = NMatrix.new([5,4], stype: :yale)
     
     # A byte matrix containing a gradient
-    o = NMatrix.new(:dense, 5, [0,1,2,3,4], :byte)
+    o = NMatrix.new(5, [0,1,2,3,4], dtype: :byte)
 
 The matrix m created above is a Yale-format sparse matrix, or more specifically, “new Yale,” which differs from “old Yale” in that the diagonal is stored separately from the non-diagonal elements. Thus, diagonals can be accessed and set in constant time.
 
@@ -153,7 +178,15 @@ Currently, all storage is row-based.
 
 You can also convert between any of these three stypes using cast:
 
-    n = NMatrix.new(:list, 4, :int64)
+    n = NMatrix.new(4, dtype: :int64, stype: :list)
     n[0,0] = 5
     n[0,3] = -2
-    dense = n.cast(:dense, :int64)
+    dense = n.cast(:dense) # you may also supply other information to cast, e.g.,
+    dense_double = n.cast(stype: :dense, dtype: :float64)
+
+Let's say you have a dense matrix consisting of only 1s with a few 0s. There are two ways to cast this to sparse matrices. You can have the sparse storage store only the non-zero values, or only the non-one values, by specifying a default value for cast.
+
+    list = dense.cast(stype: :list, default: 1) # 1-based matrix
+    list = dense.cast(:list) # default is 0-based
+
+The same works for Yale matrices.
