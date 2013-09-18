@@ -19,7 +19,8 @@ Each `NMatrix` object has what's called a `dtype`. It's a `Symbol` that says wha
 - `:float64`
 - `:complex64`
 - `:complex128`
-- `:rational64`
+- `:rational32` # likely to be removed soon
+- `:rational64` # likely to be removed soon
 - `:rational128`
 - `:object` (a ruby object, simply a VALUE)
 
@@ -27,7 +28,7 @@ They're very valuable when you know the kind of data you're going to use beforeh
 
 To create a matrix with a specific `dtype`, you can use `#new` or one of the various [shortcuts that I've already talked about][1]. Some examples:
 
-	>> NMatrix.new([2, 3], [0, 1, 2, 3, 4, 5], :int64)
+	>> NMatrix.new([2, 3], [0, 1, 2, 3, 4, 5], dtype: :int64)
 	  [0, 1, 2]
 	  [3, 4, 5]
 	=> nil 
@@ -48,7 +49,7 @@ For complex and rational matrices, you must use Ruby's `Complex` and `Rational` 
 	>> values
 	=> [(0/1), (1/7), (2/7), (3/7), (4/7), (5/7)] 
 
-	>> NMatrix.new([2, 3], values, :rational64)
+	>> NMatrix.new([2, 3], values, :rational128)
 	  [(0/1), (1/7), (2/7)]
 	  [(3/7), (4/7), (5/7)]
 	=> nil
@@ -63,7 +64,7 @@ For complex and rational matrices, you must use Ruby's `Complex` and `Rational` 
 	  [(3.0+6.0i), (4.0+8.0i), (5.0+10.0i)]
 	=> nil
 
-If you don't specify a `dtype`, `NMatrix` will try to guess (and it'll probably be right).
+If you don't specify a `dtype`, `NMatrix` will try to guess based on the first entry in the array you give it.
 
 	>> q = []
 	>> 4.times {|i| q << Rational(2, i+1)}
@@ -85,26 +86,28 @@ There are only 3 options:
 - `:list`
 - `:yale`
 
-The first one is what you should use most of the time. It uses row-major order and is the standard when creating a new matrix with `#new` or the [shortcuts][1].
+The first one is what you should use most of the time. It is the standard when creating a new matrix with `#new` or the [shortcuts][1].
 
-List matrices are used for sparse storage, but they're generally only used when converting between stypes. It's not very useful from an user's point of view, so you should stick with dense or yale. Defined in [ext/nmatrix/storage/list.cpp](https://github.com/SciRuby/nmatrix/blob/master/ext/nmatrix/storage/list.cpp).
+Yale is a standard format for sparse matrices. There are two versions of it: old Yale and new Yale, the difference being that the diagonal values are stored separately in the latter. There's a lot of information about it [on Wikipedia](http://en.wikipedia.org/wiki/Sparse_matrix#Yale_format).
 
-Yale is a standard format for sparse matrices. There are two versions of it: old Yale and new Yale, the difference being that the diagonal values are stored separately in the latter. There's a lot of information about it [on Wikipedia](http://en.wikipedia.org/wiki/Sparse_matrix#Yale_format). NMatrix uses new Yale, which is defined in [ext/nmatrix/storage/list.h](https://github.com/SciRuby/nmatrix/blob/master/ext/nmatrix/storage/list.cpp).
+NMatrix uses new Yale, which is defined in [ext/nmatrix/storage/yale/](https://github.com/SciRuby/nmatrix/blob/master/ext/nmatrix/storage/yale/). In general, it costs O(1) to look up a row in a Yale matrix, and O(log(n)) to look up an entry within a row (if there are _n_ entries in the row). Inserting or removing values from the matrix causes a resize of the underlying storage, so modifying Yale matrices is expensive. They also lack the generalizability to exist in more (or less) than two dimensions.
 
-There's a module called `NMatrix::YaleFunctions` with a lot of methods for reflection of Yale matrices: `#yale_ija`, `#yale_ia`, `#yale_ja`, `#yale_d`, `#yale_lu`, `#yale_a`, etc.
+Tall Yale matrices have less efficient storage but more efficient access; short Yale matrices have more efficient storage but less efficient access.
+
+To avoid modifying Yale matrices, it's recommended that you use `:list`. List matrices store data in linked-lists, and may exist in any number of dimensions. They are defined in [ext/nmatrix/storage/list.cpp](https://github.com/SciRuby/nmatrix/blob/master/ext/nmatrix/storage/list.cpp).
+
+There's also an experimental module called `NMatrix::YaleFunctions` with a lot of methods for reflection of Yale matrices: `#yale_ija`, `#yale_ia`, `#yale_ja`, `#yale_d`, `#yale_lu`, `#yale_a`, etc. These functions *do not* work on slices, but they're useful for debugging and understanding the space usage. You can add them to an NMatrix using `n.extend NMatrix::YaleFunctions`.
 
 ## Conclusion
 
-Understanding `dtypes` and `stypes` makes it really simple to create new matrices:
+Understanding data and storage types makes it really simple to create new matrices:
 
-	NMatrix.new([stype, ]dimension, values[, dtype])
+	NMatrix.new(shape, [initial_values, dtype: d, stype: s, capacity: c, default: d])
 
-- `stype` defines the storage used for the data (optional).
-- `dimension` can be an integer for square matrices or an array of arbitrary size.
-- `values` is the initial value. If it's an integer, it'll be repeated for the size of the matrix. If it's an array and there are less elements than in the matrix, they'll be repeated as much as necessary, and if there are more elements, some will be ignored.
-- `dtype` is used to force how the data is to be stored. If it isn't given, a guess will be made using `values` (optional).
+Only `shape` is required. `capacity` is useful if you want to pre-reserve space for a Yale matrix. The `default` keyword is there for sparse matrices, which prefer to not store zeros (but may alternatively store zeros instead of some other value, which is `d`).
+
+Instead of providing an array for `initial_values`, you may provide a single value. If you go that route, that single value will be used as the `default` for Yale and List.
 
 I hope this is all the information necessary for the most common use cases. If you have a suggestion, please post on SciRuby's mailing list.
 
-[1]: http://onox.com.br/2012/12/06/how-to-use-nmatrix-shortcuts.html
-[2]: http://www.math.fsu.edu/~marcolli/NotesQlattices1.pdf
+[1]: http://www.math.fsu.edu/~marcolli/NotesQlattices1.pdf
