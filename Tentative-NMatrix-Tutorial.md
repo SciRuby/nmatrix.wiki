@@ -122,7 +122,7 @@ The simplest is using the *N[ ]* method.  It understands arrays of arrays and wi
 >> b = NMatrix[ [1.5, 2, 3], [4, 5, 6] ] 
 ```
 
-Note that even when creating vectors, the number of opening brackets controls the dimensionality. A vector created with `N[1,2,3]` will have no orientation; but `N[[1,2,3]]` will be a row vector, and `N[[1],[2],[3]]` will be a column vector.
+Note that even when creating vectors, the number of opening brackets controls the dimensionality. A vector created with `N[1,2,3]` will have no orientation; but `N[ [1,2,3] ]` will be a row vector, and `N[ [1],[2],[3] ]` will be a column vector.
 
 Once we have a matrix we can take a look at its attributes:
 
