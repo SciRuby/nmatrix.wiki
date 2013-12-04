@@ -52,4 +52,42 @@ However, it's not completely clear whether this will prevent all optimizations t
 
 #### The NMatrix solution
 
+NMatrix has chosen instead to use a static data structure that tracks all VALUEs currently in use by the code and that can tell the garbage collector to mark these at the appropriate time.  (This structure is created in `ruby_nmatrix.c` in `__nm_initialize_value_container` and marked by `__nm_mark_value_container`.)  This structure is currently just a linked list implementation of a stack of VALUEs in use.  While this in theory is not great because it requires a linear-time search for a VALUE in order to remove it when it's no longer needed, in practice, this removal usually happens in the reverse order that VALUEs were added, so only the top of the stack needs to be checked.
+
+In order for this solution to work, a function must ensure that any VALUEs in use are registered in this data structure before any ruby API call that could cause garbage collection.  To do this, there are functions `nm_register_value(VALUE&)`, `nm_register_values(VALUE*, size_t)`, `nm_register_storage(stype_t, STORAGE*)`, and `nm_register_nmatrix(NMATRIX*)`.  
+
+Here's an (admittedly contrived) example:
+
+```C
+VALUE* do_some_calculation() {
+  VALUE result = some_other_function();
+  nm_register_value(result);
+  VALUE* result_holder = NM_ALLOC(VALUE);
+  *result_holder = result;
+  nm_unregister_value(result);
+  return result_holder;
+}
+```
+
+In this example it's possible with optimizations on that `result` might be garbage collected in the `NM_ALLOC` macro, which just expands to the ruby `ALLOC` macro, which in turns expands to an allocation function that can run garbage collection if memory is low.  The `nm_register_value` call ensures that `result` is safe during the ruby API call.
+
+Note from this example that a call to `nm_unregister_value` is also required.  All of the `nm_register_` functions have a matching `nm_unregister_` partner.  This should be called after the last dangerous ruby API call to remove the VALUE from the registration data structure.  Otherwise the VALUE will never be freed up during GC and will effectively be leaked.  This is analogous to `malloc` and `free`, although one important difference is that by convention, a VALUE registered in a function should always be unregistered in that same function (since it's only necessary to maintain the registration during ruby API calls).  This makes it easier to avoid memory leaks resulting from having to track registrations across function boundaries.  For the current implementation of the registration structure (a stack), it's most efficient to unregister VALUEs in reverse order from their registrations, so if there's a choice, do this.
+
+#### What happens when we're not sure?
+
+The registration approach is complicated in that it's not always easy to know whether a given registration is required or not, since the appearance of bugs will depend on the precise timing of when GC runs and what compiler optimizations are happening.  It's undesirable to have too many extra registrations because each registration imposes a slight performance decrease, and NMatrix is designed to be high-performance.  For cases where we're not sure that a registration is needed or isn't needed, we've added a preprocessor macro `NM_CONSERVATIVE`, which just deletes a statement.  For example:
+```C
+NM_CONSERVATIVE(nm_register_value(result));
+```
+would make this registration not happen in production code.  This does make the code messier, though, so if you're totally sure a registration isn't needed, don't put it in at all.
+
+For debugging purposes, you can turn back on all the `NM_CONSERVATIVE` statements by defining `NM_GC_CONSERVATIVE` during compilation.  This is the first thing to try if you're seeing a bug where it looks like something is being garbage collected too soon.  If this fixes it, it should then be possible to script going through all the `NM_CONSERVATIVE` statements and disable each one in turn to find which is the problematic one.
+
+Also note that when marking registrations with `NM_CONSERVATIVE` its partner unregistration should also be marked conservative.  While unregistering a VALUE that wasn't registered won't cause a serious problem, it may incur a performance overhead from checking through all the VALUEs that are registered to see if any match.
+
+#### NMatrix allocation macros
+
+As an additional debugging tool, we've defined NMatrix-specific allocation macros that mirror the ruby ones.  For example, `NM_ALLOC(type)` does the same thing as ruby's `ALLOC(type)`.  Use these NMatrix-specific ones in NMatrix code.  When debugging memory issues, this allows easier instrumentation of allocations and deallocations throughout the NMatrix code without having to worry about redefining `ALLOC` everywhere that its definition is included. 
+
+
 
