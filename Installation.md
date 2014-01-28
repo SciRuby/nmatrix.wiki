@@ -75,7 +75,7 @@ Then `ln -s` with proper path.
 While in archlinux, it seems there're no pre-compiled atlas library and it's a little awkward while installing NMatrix, but we can use atlas-lapack instead, it's a "Complete LAPACK and BLAS implementation using optimised ATLAS routines", we can get it from AUR:
 
 ```bash
-$ yaourt atlas-lapack
+yaourt atlas-lapack
 ```
 
 and for troubleshooting about atlas-lapack, we can refer [https://aur.archlinux.org/packages/atlas-lapack/](https://aur.archlinux.org/packages/atlas-lapack/).
@@ -84,7 +84,7 @@ and for troubleshooting about atlas-lapack, we can refer [https://aur.archlinux.
 As we know in the ATLAS installaion guide we need to disable the cpu throttling to ensure the installing process, so in archlinux we can:
 
 ```bash
-# cpupower frequency-set -g performance
+cpupower frequency-set -g performance
 ```
 
 to disable the cpu throttling.
