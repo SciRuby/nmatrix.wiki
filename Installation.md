@@ -70,6 +70,31 @@ apt-file search xxx.h
 ```
 Then `ln -s` with proper path.
 
+### Archlinux ###
+
+While in archlinux, it seems there're no pre-compiled atlas library and it's a little awkward while installing NMatrix, but we can use atlas-lapack instead, it's a "Complete LAPACK and BLAS implementation using optimised ATLAS routines", we can get it from AUR:
+
+```bash
+$ yaourt atlas-lapack
+```
+
+and for troubleshooting about atlas-lapack, we can refer [https://aur.archlinux.org/packages/atlas-lapack/](https://aur.archlinux.org/packages/atlas-lapack/).
+
+#### About disable cpu throttling ####
+As we know in the ATLAS installaion guide we need to disable the cpu throttling to ensure the installing process, so in archlinux we can:
+
+```
+# cpupower frequency-set -g performance
+```
+
+to disable the cpu throttling.
+
+the installation process may take a while due to varied machines, and after installation, we can go back to the common procedures described in Ubuntu section "Compiling from source".
+
+#### A few notices ####
+
+Install atlas-lapack will entirely require to remove the **blas**, **cblas**, **lapack** you have installed previously, because all the above three have been integrated into atlas-lapack.
+
 ## Mac OS X
 
 ### Lion 10.8.2
