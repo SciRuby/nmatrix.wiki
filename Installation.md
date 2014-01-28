@@ -83,7 +83,7 @@ and for troubleshooting about atlas-lapack, we can refer [https://aur.archlinux.
 #### About disable cpu throttling ####
 As we know in the ATLAS installaion guide we need to disable the cpu throttling to ensure the installing process, so in archlinux we can:
 
-```
+```bash
 # cpupower frequency-set -g performance
 ```
 
@@ -108,6 +108,7 @@ Follow the [instructions below from 10.7.4](https://github.com/SciRuby/nmatrix/w
 3. *You will need to recompile ruby with the new gcc* - this is very important!
 
 4. If you are using `ruby-build` or `rbenv-install` and you have an error recompiling ruby with the new compiler, check [this issue](https://github.com/sstephenson/ruby-build/issues/325), you can workaround by commenting out the following lines in the ruby-build script:
+
 ```ruby
 if type clang &>/dev/null; then
   if "${CC:-clang}" -x c /dev/null -E -Wno-error=shorten-64-to-32 &>/dev/null; then
