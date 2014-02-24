@@ -17,6 +17,15 @@ Yale matrices have this property, which is similar to dtype but indicates the ty
 ####shape
 The dimensions of a matrix, e.g., n-by-m, which is given in the order: [rows, columns, …].
 
+### Namespaces and Prefixes
+While most of NMatrix is now written in C++, it is important that compatibility be maintained with C. If a templated global C++ function needs to be accessed from C (e.g., for either API or the Ruby interface), the following convention is utilized:
+- The C++ function is placed in a namespace (e.g., `namespace nm { }`) or is declared `static` if possible.
+The C function receives the prefix `nm_`, e.g., `nm_multiply()` (this function also happens to be `static`).
+- C macros are capitalized and generally have the prefix `NM_`, as with `NM_DTYPE()`.
+- C functions (and macros, for consistency) are placed within `extern “C” { }` blocks to turn off C++ mangling.
+- C macros (in `extern` blocks) may represent C++ constants (which are always defined in `namespace nm {}` or a child thereof).
+
+
 ### Components and how they work
 
 #### Dense matrices
