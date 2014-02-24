@@ -30,7 +30,7 @@ The C function receives the prefix `nm_`, e.g., `nm_multiply()` (this function a
 
 #### Yale matrices
 
-### Playing nicely with the ruby garbage collector
+### Interacting with the ruby garbage collector
 
 ####Background
 
