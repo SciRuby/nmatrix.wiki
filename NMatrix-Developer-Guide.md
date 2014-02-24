@@ -87,7 +87,7 @@ Also note that when marking registrations with `NM_CONSERVATIVE` its partner unr
 
 #### NMatrix allocation macros
 
-As an additional debugging tool, we've defined NMatrix-specific allocation macros that mirror the ruby ones.  For example, `NM_ALLOC(type)` does the same thing as ruby's `ALLOC(type)`.  Use these NMatrix-specific ones in NMatrix code.  When debugging memory issues, this allows easier instrumentation of allocations and deallocations throughout the NMatrix code without having to worry about redefining `ALLOC` everywhere that its definition is included. 
+As an additional debugging tool, we've defined NMatrix-specific allocation macros that mirror the ruby ones.  For example, `NM_ALLOC(type)` does the same thing as ruby's `ALLOC(type)`.  We've also added `NM_FREE` to replace `xfree`.  Use these NMatrix-specific ones in NMatrix code.  When debugging memory issues, this allows easier instrumentation of allocations and deallocations throughout the NMatrix code without having to worry about redefining `ALLOC` everywhere that its definition is included. 
 
 
 
