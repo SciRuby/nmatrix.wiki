@@ -2,12 +2,6 @@ The goal of this page is to give a general overview of NMatrix for those who may
 
 Portions of this guide were taken from the original *NMatrix Red Book* by John Woods.
 
-## Introduction to the organization of NMatrix
-
-## NMatrix from the C/C++ side
-
-### Organization
-
 ### Terminology
 
 ####dtype [ext/nmatrix/nmatrix.h](https://github.com/SciRuby/nmatrix/blob/master/ext/nmatrix/nmatrix.h)
