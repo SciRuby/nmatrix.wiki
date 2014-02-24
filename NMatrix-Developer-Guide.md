@@ -6,6 +6,17 @@ The goal of this page is to give a general overview of NMatrix for those who may
 
 ### Organization
 
+### Terminology
+
+####dtype [ext/nmatrix/nmatrix.h](https://github.com/SciRuby/nmatrix/blob/master/ext/nmatrix/nmatrix.h)
+The data type stored in a matrix, e.g., int8, int16, float64, rational128, Ruby object. These are generally represented by symbols, and include both the basic type and the number of bits in their names (except for Ruby objects, which vary system to system). These are represented by enum `dtype_t` in nmatrix.h.
+####stype [ext/nmatrix/nmatrix.h](https://github.com/SciRuby/nmatrix/blob/master/ext/nmatrix/nmatrix.h)
+The storage type of a matrix, such as dense, list-of-lists, or “new” Yale. We generally refer to these as simply dense, list, or yale. These are represented by enum `stype_t` in nmatrix.h.
+####itype [ext/nmatrix/nmatrix.h](https://github.com/SciRuby/nmatrix/blob/master/ext/nmatrix/nmatrix.h)
+Yale matrices have this property, which is similar to dtype but indicates the type of integer storage used for the matrix indices. The itype of a matrix is a function of the matrix’s shape. itype and dtype may not be interchanged in function pointer arrays except under very specific circumstances. These are represented by enum `itype_t` in nmatrix.h.
+####shape
+The dimensions of a matrix, e.g., n-by-m, which is given in the order: [rows, columns, …].
+
 ### Components and how they work
 
 #### Dense matrices
