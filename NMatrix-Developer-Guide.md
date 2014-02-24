@@ -2,6 +2,7 @@ The goal of this page is to give a general overview of NMatrix for those who may
 
 Portions of this guide were taken from the original *NMatrix Red Book* by John Woods.
 
+
 ### Terminology
 
 ####dtype [ext/nmatrix/nmatrix.h](https://github.com/SciRuby/nmatrix/blob/master/ext/nmatrix/nmatrix.h)
@@ -22,7 +23,7 @@ The C function receives the prefix `nm_`, e.g., `nm_multiply()` (this function a
 - C macros (in `extern` blocks) may represent C++ constants (which are always defined in `namespace nm {}` or a child thereof).
 
 
-### Components and how they work
+### Components
 
 
 #### Dense matrices
