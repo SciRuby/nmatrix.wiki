@@ -24,11 +24,47 @@ The C function receives the prefix `nm_`, e.g., `nm_multiply()` (this function a
 
 ### Components and how they work
 
+
 #### Dense matrices
+
+This row-major, contiguous format is the most basic and fully developed of the NMatrix types. At one dimension, these are used to represent vectors; with two or more dimensions, they are the default NMatrix type.
+
 
 #### List matrices
 
+List matrices are n-dimensional sparse types represented by singly-linked lists of key-value pairs. The lists are sorted by key. Non-existent keys indicate “empty” cells/rows/columns.
+
+Empty need not mean all-zeros; list matrices allow the user to set the default value, so you may have a list matrix consisting almost entirely of 1s, consuming minimal space.
+
+List is generally used for the process of constructing matrices, which are then cast to either yale or dense.
+
 #### Yale matrices
+
+There are actually two types of Yale matrices, “old” and “new.” Most sparse matrix algorithms can handle either. We use the latter.
+#####“Old” Yale
+This is the format used by SciPy and MATLAB. Briefly, three arrays are required: `IA`, `JA`, and `A`. A contains the non-zero entries of the matrix in row-major order. `IA` stores the indices of the first entry in each row; in other words, `IA[1] - IA[0]` gives the number of non-zero entries in the first row, and `IA[2] - IA[1]` gives the number of non-zero entries in the second row, etc.
+
+The entries in `JA` correspond exactly to the entries in `A`, providing the column index for those entries. Thus, `IA[0]` not only points to the first value in `A` and the first non-zero entry in the matrix, but also to stored column index in `JA`.
+
+The last value in `IA` gives the number of non-zero entries in the matrix.
+
+In theory, rows need not be sorted by columns; however, if they are sorted, retrieval is O(log2(n)) instead of O(n).
+#####“New” Yale
+“New” Yale is based on the observation that diagonal entries are accessed more frequently than non-diagonal entries. Thus, diagonal entries are stored separately and statically; thus, an n by m matrix will always have at least n+1 entries, and these can be accessed in constant time.
+
+In theory, “new” Yale matrices may have a non-zero default value; however, most or all published sparse algorithms depend upon a zero default, so NMatrix expects and requires a zero default.
+
+“New” Yale combines the `IA` and `JA` arrays into a single `IJA` array. The `IA` portion is always n entries long, corresponding exactly to the `D` (diagonal) portion of `A` (which is stored at the beginning of `A`). Thus, `A[1]` gives the `[1,1]` position in the matrix, and `IJA[1]` gives the index of the first non-diagonal non-zero in the second row.
+
+Separating `D` from the rest of `A` is a zero location, which determines the representation of 0 used by the matrix. As mentioned, this could theoretically be a non-zero value; but that would mess up sparse matrix multiplication, among other things.
+
+Separating `IA` from `JA` in `IJA` is `NDNZ`, the number of non-diagonal non-zero entries in the matrix. This is the same value that terminates the `IA` array in “old” Yale.
+
+What happens if the matrix is not square? First, remember that the `IA` portion of `IJA` and the `D` portion of `A` must line up. Secondly, remember that you need an `IA` entry for each row. Then a “tall” matrix (e.g., more rows than columns) will have at least one undefined entry in `D`.
+
+What about a “short” matrix? That is, what if you have three rows and five columns? Then the `A` and `IJA` arrays will look very similar to a square 3x3 matrix, with only three positions for the diagonal and `IA` arrays.
+
+If you want to see how a Yale matrix is stored, try creating one in your favorite Ruby console, and then call `#extend NMatrix::YaleFunctions`. That will load up a bevy of debugging functions for Yale, such as `yale_ija`, `yale_ia`, `yale_ja`, `yale_d`, `yale_lu` (for lower and upper), `yale_a`, and so on. You can then view examples of “new” Yale storage really easily.
 
 ### Interacting with the ruby garbage collector
 
