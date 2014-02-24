@@ -138,9 +138,18 @@ For debugging purposes, you can turn back on all the `NM_CONSERVATIVE` statement
 
 Also note that when marking registrations with `NM_CONSERVATIVE` its partner unregistration should also be marked conservative.  While unregistering a VALUE that wasn't registered won't cause a serious problem, it may incur a performance overhead from checking through all the VALUEs that are registered to see if any match.
 
-#### NMatrix allocation macros
+#### NMatrix memory allocation macros
 
 As an additional debugging tool, we've defined NMatrix-specific allocation macros that mirror the ruby ones.  For example, `NM_ALLOC(type)` does the same thing as ruby's `ALLOC(type)`.  We've also added `NM_FREE` to replace `xfree`.  Use these NMatrix-specific ones in NMatrix code.  When debugging memory issues, this allows easier instrumentation of allocations and deallocations throughout the NMatrix code without having to worry about redefining `ALLOC` everywhere that its definition is included. 
 
+### Code style 
+We generally follow common ruby style conventions.
+- Use two spaces for indentation both in ruby and C/C++ code.
+- For tests, use rspec, preferring newer `expect` syntax over `should`.  See Issue #150.
+- Documentation currently uses rdoc, but will eventually switch to YARD once C++ support is in place.
+When in doubt, check nearby code and follow its example!
 
+### Testing
+We aim for complete unit test coverage of NMatrix.
+If submitting a pull request, please include tests of whatever functionality you're adding.  If it's a bug, write a test that reveals the bug.  If it's a new feature, in addition to fine-grained testing of the components, add tests for all the required functionality of the feature.
 
