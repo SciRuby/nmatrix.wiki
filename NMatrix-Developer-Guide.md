@@ -1,5 +1,7 @@
 The goal of this page is to give a general overview of NMatrix for those who may want to hack on the code, and to make it easier for new contributors to jump right in.  This is obviously still a work in progress, but will hopefully fill out over time.
 
+Portions of this guide were taken from the original *NMatrix Red Book* by John Woods.
+
 ## Introduction to the organization of NMatrix
 
 ## NMatrix from the C/C++ side
