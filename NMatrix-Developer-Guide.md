@@ -147,6 +147,7 @@ We generally follow common ruby style conventions.
 - Use two spaces for indentation both in ruby and C/C++ code.
 - For tests, use rspec, preferring newer `expect` syntax over `should`.  See Issue #150.
 - Documentation currently uses rdoc, but will eventually switch to YARD once C++ support is in place.
+
 When in doubt, check nearby code and follow its example!
 
 ### Testing
