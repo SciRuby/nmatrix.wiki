@@ -67,6 +67,48 @@ What about a “short” matrix? That is, what if you have three rows and five c
 
 If you want to see how a Yale matrix is stored, try creating one in your favorite Ruby console, and then call `#extend NMatrix::YaleFunctions`. That will load up a bevy of debugging functions for Yale, such as `yale_ija`, `yale_ia`, `yale_ja`, `yale_d`, `yale_lu` (for lower and upper), `yale_a`, and so on. You can then view examples of “new” Yale storage really easily.
 
+### Template tables
+
+While compilers typically optimize out `switch()` statements, we made a decision that they were awkward to write over and over again. Copying NArray, we made use of function pointer arrays, indexed on enumerators, in place of conditionals. These arrays were turned into statically-declared, local macros (most of which are defined in `data/data.h`).
+
+For example, let’s say you want to call a templated function which varies for each `dtype`. The C++ function might look like this:
+```
+template <typename DType>
+void* foo(void* data_ptr) {
+  DType data = *reinterpret_cast<DType*>(data_ptr);
+  DType* ret = ALLOC_N(char, sizeof(DType));
+  *ret = data + 4;
+  return reinterpret_cast<void*>(ret);
+}
+```
+Because this C++ function is going to be called from C, the signature needs to look the same for `foo<int8_t>` as it does for `foo<Complex64>`. Therefore, we use `void*`.
+
+Note: At some point in the future, these should all be converted to anonymous structs or something similar.
+
+If we weren’t using a C accessor, we could define it like a normal C++ template (e.g., `template <typename DType> DType foo(const DType& data_ptr) { … }`). However, we would then need to place it in a header file in order to prevent run-time unresolved symbol errors.
+
+The C accessor for foo could look like this:
+```
+static void* foo(void* data_ptr, dtype_t dtype) {
+  DTYPE_TEMPLATE_TABLE(nm::foo, void*, void* data_ptr)
+  return ttable[dtype](data_ptr);
+}
+```
+and, of course, it must go in an `extern “C” {}` block.
+
+If you want to name the table something other than ttable, use `NAMED_DTYPE_TEMPLATE_TABLE(my_name, ...)` instead.
+
+It’s worth looking at how these template table macros are defined (see data/data.h). Each template parameter means another dimension of function pointers, so these tables grow exponentially with the number of parameters. As a result, we forbid use of more than three template arguments in template tables. You will generally only see three for functions that involve a yale matrix, which has to be templated on both `itype` and `dtype`.
+
+Common Template Tables:
+- `NAMED_DTYPE_TEMPLATE_TABLE`: unary operations on dense and list matrices (depending only on `dtype`).
+- `NAMED_LR_DTYPE_TEMPLATE_TABLE`: binary operations on dense and list matrices (like `left_matrix == right_matrix`).
+- `NAMED_OP_LR_DTYPE_TEMPLATE_TABLE`: element-wise binary operations on dense and list matrices (like `left_matrix + right_matrix`).
+- `NAMED_LI_DTYPE_TEMPLATE_TABLE`: unary operations for Yale matrices, which must be indexed on `itype` and `dtype`.
+- `NAMED_LRI_DTYPE_TEMPLATE_TABLE`: binary operations for Yale matrices, which must be indexed on `itype` and left and right `dtype`. This one actually has a bug -- as it assumes that both the left and right matrices will have the same `itype`. Since `itype` depends only on shape, it’s possible for left and right matrices to actually have different `itype`s.
+- `NAMED_OP_LR_DTYPE_TEMPLATE_TABLE`: binary element-wise operations for Yale matrices. These are guaranteed to have the same `itype`, so the template tables only need to be indexed on left and right `dtype` and the operator (e.g., +).
+
+
 ### Interacting with the ruby garbage collector
 
 ####Background
