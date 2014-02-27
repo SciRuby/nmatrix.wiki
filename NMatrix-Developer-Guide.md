@@ -187,6 +187,7 @@ As an additional debugging tool, we've defined NMatrix-specific allocation macro
 ### Code style 
 We generally follow common ruby style conventions.
 - Use two spaces for indentation both in ruby and C/C++ code.
+- [GitHub's Ruby Styleguide](https://github.com/styleguide/ruby) is generally pretty good. We just don't use TomDoc.
 - For tests, use rspec, preferring newer `expect` syntax over `should`.  See Issue #150.
 - Documentation currently uses rdoc, but will eventually switch to YARD once C++ support is in place.
 
