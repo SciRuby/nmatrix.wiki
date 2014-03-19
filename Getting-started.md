@@ -127,24 +127,27 @@ a.dot a     # Matrix dot-product multiplication.
 
 ### Shortcuts
 
-There are several shortcuts for creating NMatrix objects. They are as follows:
+There are several shortcuts for creating NMatrix or NVector objects. They are as follows:
 
 ```ruby
-ones(3,3)                    # A 3x3 matrix of ones.
-zeros(4,4) or zeroes(4,4)    # Creates a matrix of zeros with dimensions as parameters.
-identity(5,5) or eye(5,5)    # A 5x5 identity matrix. Only works with NMatrix.
-seq(8)                       # An 8-vector with a sequence of values from 0 to 7.
-random(6,6)                  # A 6x6 matrix of random values between 0 and 1.
+NMatrix.ones [3, 3]                     # A 3x3 matrix of ones.
+NVector.ones 3                          # A 3-vector of ones.
+NMatrix.zeros [4, 4] (or zeroes [4, 4]) # Creates a matrix of zeros with dimensions as parameters.
+NVector.zeros 4                         # Creates a vector of zeros
+NMatrix.identity [5, 5] (or eye [5, 5]) # A 5x5 identity matrix. Only works with NMatrix.
+NMatrix.seq [3, 4]                      # A 3x4 matrix with values from 0 to 11.
+NVector.seq 8                           # An 8-vector with a sequence of values from 0 to 7.
+random [6,6]                            # A 6x6 matrix of random values between 0 and 1.
 
-row(0)                       # Return the 1st column of the original matrix. Only works with NMatrix.
-column(2)                    # Return the 3rd column of the original matrix. Only works with NMatrix.
+m.row(0)                                # Return the 1st column of the matrix m. Only works with NMatrix.
+m.column(2)                             # Return the 3rd column of the matrix m. Only works with NMatrix.
 
-indgen(8)                    # To make IDL users happy. Same as `seq(8, :int32)`.
-findgen(8)                   # Same as `seq(8, :float32)`.
-bindgen(8)                   # Same as `seq(8, :byte)`.
-cindgen(8)                   # Same as `seq(8, :complex64)`.
+NVector.indgen(8)                       # To make IDL users happy. Same as `NVector.seq(8, :int32)`.
+NVector.findgen(8)                      # Same as `NVector.seq(8, :float32)`.
+NVector.bindgen(8)                      # Same as `NVector.seq(8, :byte)`.
+NVector.cindgen(8)                      # Same as `NVector.seq(8, :complex64)`.
 
-linspace(0, pi, 100)         # A vector of 100 values from 0 to pi, inclusive. Only works with NVector.
+NVector.linspace(0, pi, 100)            # A vector of 100 values from 0 to pi, inclusive. Only works with NVector.
 ```
 
 ### Solving linear systems
