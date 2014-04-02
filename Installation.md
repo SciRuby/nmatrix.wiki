@@ -113,9 +113,9 @@ Follow the [instructions below from 10.7.4](https://github.com/SciRuby/nmatrix/w
 
 2. *You will need to recompile ruby with the new gcc*. This is very important!
 
-3. If you are using `ruby-build` or `rbenv-install` and you have errors recompiling ruby with the new compiler, you have two options.
-
-  1. Read [this issue](https://github.com/sstephenson/ruby-build/issues/325). you can workaround by commenting out the following lines in the ruby-build script:
+3. If you are using `ruby-build` or `rbenv-install` and you have errors recompiling ruby with the new compiler, you have two options:
+ 1. One solution is [found here](https://gist.github.com/sferik/4014963#comment-851146).
+ 2. Read [this issue](https://github.com/sstephenson/ruby-build/issues/325). You can work around it by commenting out the following lines in the ruby-build script:
 
 ```
 if type clang &>/dev/null; then
@@ -124,8 +124,6 @@ if type clang &>/dev/null; then
   fi
 fi
 ```
-
-  2. Another solution is [found here](https://gist.github.com/sferik/4014963#comment-851146).
 
 Now it should install fine!
 
