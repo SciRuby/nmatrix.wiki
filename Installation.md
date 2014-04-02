@@ -97,26 +97,35 @@ Install atlas-lapack will entirely require to remove the **blas**, **cblas**, **
 
 ## Mac OS X
 
-### Lion 10.8.2
+### Mavericks 10.9
+
+The directions for Mavericks are basically the same as for other Mac OS X versions. It has been [reported](https://github.com/SciRuby/nmatrix/issues/223#issuecomment-39109889) that you may also need to create a symbolic link to `libatlas.dylib`:
+
+```
+ln -s /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.8.sdk/usr/lib/libatlas.dylib /usr/lib/libatlas.dylib
+```
+
+### Mountain Lion 10.8.2
 
 Follow the [instructions below from 10.7.4](https://github.com/SciRuby/nmatrix/wiki/Installation#lion-1074), with the following alterations:
 
-1. Alter the gcc version in the `scripts/mac-brew-gcc.sh` from `4.7.1` to `4.7.2`
+1. Change the last uncommented line in the script from `make install` to `sudo make install`. You will need to enter your password when prompted
 
-2. Change the last uncommented line in the script from `make install` to `sudo make install` - you will need to enter your password when prompted
+2. *You will need to recompile ruby with the new gcc*. This is very important!
 
-3. *You will need to recompile ruby with the new gcc* - this is very important!
+3. If you are using `ruby-build` or `rbenv-install` and you have errors recompiling ruby with the new compiler, you have two options.
 
-4. If you are using `ruby-build` or `rbenv-install` and you have an error recompiling ruby with the new compiler, check [this issue](https://github.com/sstephenson/ruby-build/issues/325), you can workaround by commenting out the following lines in the ruby-build script:
+  1. Read [this issue](https://github.com/sstephenson/ruby-build/issues/325). you can workaround by commenting out the following lines in the ruby-build script:
 
-```ruby
+```
 if type clang &>/dev/null; then
   if "${CC:-clang}" -x c /dev/null -E -Wno-error=shorten-64-to-32 &>/dev/null; then
     RUBY_CFLAGS="$RUBY_CFLAGS -Wno-error=shorten-64-to-32"
   fi
 fi
-
 ```
+
+  2. Another solution is [found here](https://gist.github.com/sferik/4014963#comment-851146).
 
 Now it should install fine!
 
@@ -197,7 +206,7 @@ gem install pkg/nmatrix-0.0.N.gem
 
 If you receive an error similar to the following when trying to `require` the library:
 
-```ruby
+```
 $ irb
 > require 'nmatrix'
 LoadError: dlopen(...):
@@ -206,7 +215,7 @@ Symbol not found: _clapack_cgetrf
 
 Try to install the gem with the option `--with-lapacklib`:
 
-```
+```sh
 gem install pkg/nmatrix-0.0.N.gem -- --with-lapacklib
 ```
 
