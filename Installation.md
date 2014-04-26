@@ -99,10 +99,12 @@ Install atlas-lapack will entirely require to remove the **blas**, **cblas**, **
 
 ### Mavericks 10.9
 
-The directions for Mavericks are basically the same as for other Mac OS X versions. It has been [reported](https://github.com/SciRuby/nmatrix/issues/223#issuecomment-39109889) that you may also need to create a symbolic link to `libatlas.dylib`:
+The directions for Mavericks are basically the same as for other Mac OS X versions. It has been [reported](https://github.com/SciRuby/nmatrix/issues/223#issuecomment-39109889) that you may also need to create a symbolic link to `libatlas.dylib`, `liblapack.dylib` and `libclapack.dylib`:
 
 ```
 ln -s /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.8.sdk/usr/lib/libatlas.dylib /usr/lib/libatlas.dylib
+ln -s /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libLAPACK.dylib /usr/lib/liblapack.dylib
+ln -s /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libLAPACK.dylib /usr/lib/libclapack.dylib
 ```
 
 ### Mountain Lion 10.8.2
