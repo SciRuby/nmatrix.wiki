@@ -15,7 +15,7 @@ sudo apt-get install libatlas-base-dev
 sudo apt-get --purge remove liblapack-dev liblapack3 liblapack3gf
 export CPLUS_INCLUDE_PATH=/usr/include/atlas
 export C_INCLUDE_PATH=/usr/include/atlas
-gem install nmatrix # or "sudo gem install nmatrix" if you have a system-wide ruby
+[sudo] gem install nmatrix
 ```
 
 The order here can make a difference if you have libraries that depend on liblapack installed (e.g. R or numpy).  We install the atlas packages first because they will typically satisfy the dependencies of these packages.  The environment variables are critical for compilation, but you only need them present during compilation.
