@@ -213,9 +213,13 @@ LoadError: dlopen(...):
 Symbol not found: _clapack_cgetrf
 ```
 
-Try to install the gem with the option `--with-lapacklib`:
+Try to compile and install the gem with the option `--with-lapacklib`:
 
 ```sh
+bundle exec rake clean
+bundle exec rake compile -- --with-lapacklib
+bundle exec rake spec
+bundle exec rake repackage
 gem install pkg/nmatrix-0.0.N.gem -- --with-lapacklib
 ```
 
