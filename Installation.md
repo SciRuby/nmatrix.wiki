@@ -231,3 +231,7 @@ ln -s /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Devel
 ln -s /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libLAPACK.dylib /usr/lib/liblapack.dylib
 ln -s /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libLAPACK.dylib /usr/lib/libclapack.dylib
 ```
+
+## Notes
+
+- There is a bug with backports 3.6.0 and Ruby 2.1.x -- `in `close': Bad file descriptor @ fptr_finalize`. The fix is to update the gem to 3.6.3+ via `bundle update backports`.
