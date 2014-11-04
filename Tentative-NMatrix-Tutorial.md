@@ -6,7 +6,7 @@
 
 Before reading this tutorial you should know a bit of Ruby. If you would like to refresh your memory, take a look at [the Ruby quickstart tutorial](http://www.ruby-lang.org/en/documentation/quickstart/), the [tutorials at rubymonk](http://rubymonk.com/), or [tryruby](http://tryruby.org/levels/1/challenges/0).  If you wish to work the examples in this tutorial, you must also have some software installed on your computer. Minimally:
 
-* [Ruby](http://www.ruby-lang.org/en/) >= 1.9.2 ([Download Ruby](http://www.ruby-lang.org/en/downloads/))
+* [Ruby](http://www.ruby-lang.org/en/) >= 1.9.3 ([Download Ruby](http://www.ruby-lang.org/en/downloads/))
 * NMatrix ([installation instructions](https://github.com/SciRuby/nmatrix/wiki/Installation))
 
 You may find these useful for plotting:
