@@ -1,5 +1,17 @@
 ## Linux
 
+### Disable CPU throttling
+
+It is necessary to disable CPU throttling to ensure the ATLAS installation goes smoothly. Most likely, you just need to disable any power saving feature. You can install `cpupower` (or similar) and:
+
+```bash
+cpupower frequency-set -g performance
+```
+
+Install it on Arch Linux via `sudo pacman -Su cpupower`.
+
+**Note**: We should add instructions for more distros, shouldn't we?
+
 ### Ubuntu
 
 #### version 13.04 (raring) and NMatrix 0.0.9
@@ -57,7 +69,7 @@ bundle exec ruby -I lib -S irb  # to play around interactively
 
 _Validated on ruby 2.0.0-p195 and 1.9.3-p429, 2013-08-08 for nmatrix v0.0.5-37-g0651c75_
 
-##### troubleshooting
+##### Troubleshooting
 
 The above instructions *should* work without fail.  If they don't, [email me](https://github.com/jtprince) and I'll update them for the current Ubuntu version and current nmatrix.
 
@@ -70,64 +82,23 @@ apt-file search xxx.h
 ```
 Then `ln -s` with proper path.
 
-### Archlinux ###
+### Archlinux
 
-While in archlinux, it seems there're no pre-compiled atlas library and it's a little awkward while installing NMatrix, but we can use atlas-lapack instead, it's a "Complete LAPACK and BLAS implementation using optimised ATLAS routines", we can get it from AUR:
+You should install the `atlas-lapack` package from AUR. If you use `yaourt`:
 
 ```bash
 yaourt atlas-lapack
 ```
 
-and for troubleshooting about atlas-lapack, we can refer [https://aur.archlinux.org/packages/atlas-lapack/](https://aur.archlinux.org/packages/atlas-lapack/).
+Or you can get the tarfile from [https://aur.archlinux.org/packages/atlas-lapack/ (https://aur.archlinux.org/packages/atlas-lapack/) and install it manually (untar it, `makepkg`, `sudo pacman -U pkg.tar.xz`).
 
-#### About disable cpu throttling ####
-As we know in the ATLAS installaion guide we need to disable the cpu throttling to ensure the installing process, so in archlinux we can:
+#### A few notices
 
-```bash
-cpupower frequency-set -g performance
-```
-
-to disable the cpu throttling.
-
-the installation process may take a while due to varied machines, and after installation, we can go back to the common procedures described in Ubuntu section "Compiling from source".
-
-#### A few notices ####
-
-Install atlas-lapack will entirely require to remove the **blas**, **cblas**, **lapack** you have installed previously, because all the above three have been integrated into atlas-lapack.
+Installing `atlas-lapack` will require removing the packages `blas`, `cblas` and `lapack`, because they are integrated into `atlas-lapack`.
 
 ## Mac OS X
 
-### Mavericks 10.9
-
-The directions for Mavericks are basically the same as for other Mac OS X versions. It has been [reported](https://github.com/SciRuby/nmatrix/issues/223#issuecomment-39109889) that you may also need to create a symbolic link to `libatlas.dylib`, `liblapack.dylib` and `libclapack.dylib`:
-
-```
-ln -s /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.8.sdk/usr/lib/libatlas.dylib /usr/lib/libatlas.dylib
-ln -s /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libLAPACK.dylib /usr/lib/liblapack.dylib
-ln -s /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libLAPACK.dylib /usr/lib/libclapack.dylib
-```
-
-### Mountain Lion 10.8.2
-
-Follow the [instructions below from 10.7.4](https://github.com/SciRuby/nmatrix/wiki/Installation#lion-1074), with the following alterations:
-
-1. Change the last uncommented line in the script from `make install` to `sudo make install`. You will need to enter your password when prompted
-
-2. *You will need to recompile ruby with the new gcc*. This is very important!
-
-3. If you are using `ruby-build` or `rbenv-install` and you have errors recompiling ruby with the new compiler, you have two options:
- 1. One solution is [found here](https://gist.github.com/sferik/4014963#comment-851146).
- 2. Read [this issue](https://github.com/sstephenson/ruby-build/issues/325). You can work around it by commenting out the following lines in the ruby-build script:
-
-```
-if type clang &>/dev/null; then
-  if "${CC:-clang}" -x c /dev/null -E -Wno-error=shorten-64-to-32 &>/dev/null; then
-    RUBY_CFLAGS="$RUBY_CFLAGS -Wno-error=shorten-64-to-32"
-  fi
-fi
-```
-
-Now it should install fine!
+**Note**: We should merge these tutorials into one. How much is really necessary? Is there something we can assume in order to simplify these steps?
 
 ### Lion 10.7.4
 
@@ -179,7 +150,9 @@ Clean up any previous attempts to compile:
 
 We want to include `cblas.h` but not `clapack.h`. Both are in `/System/Library/Frameworks/Accelerate.framework/Versions/Current/Frameworks/vecLib.framework/Versions/Current/Headers/`, so we can't just set `C_INCLUDE_PATH` and `CPLUS_INCLUDE_PATH`. Instead, create a symlink:
 
-    sudo ln -s /System/Library/Frameworks/Accelerate.framework/Versions/Current/Frameworks/vecLib.framework/Versions/Current/Headers/cblas.h /usr/include/cblas.h
+```sh
+sudo ln -s /System/Library/Frameworks/Accelerate.framework/Versions/Current/Frameworks/vecLib.framework/Versions/Current/Headers/cblas.h /usr/include/cblas.h
+```
 
 Unset environment variables, in case you had previously set them:
 
@@ -224,3 +197,37 @@ gem install pkg/nmatrix-0.0.N.gem -- --with-lapacklib
 ```
 
 See [#34](https://github.com/SciRuby/nmatrix/issues/34) if you have any issues.
+
+### Mountain Lion 10.8.2
+
+Follow the [instructions below from 10.7.4](https://github.com/SciRuby/nmatrix/wiki/Installation#lion-1074), with the following alterations:
+
+1. Change the last uncommented line in the script from `make install` to `sudo make install`. You will need to enter your password when prompted
+
+2. *You will need to recompile ruby with the new gcc*. This is very important!
+
+3. If you are using `ruby-build` or `rbenv-install` and you have errors recompiling ruby with the new compiler, you have two options:
+ 1. One solution is [found here](https://gist.github.com/sferik/4014963#comment-851146).
+ 2. Read [this issue](https://github.com/sstephenson/ruby-build/issues/325). You can work around it by commenting out the following lines in the ruby-build script:
+
+```
+if type clang &>/dev/null; then
+  if "${CC:-clang}" -x c /dev/null -E -Wno-error=shorten-64-to-32 &>/dev/null; then
+    RUBY_CFLAGS="$RUBY_CFLAGS -Wno-error=shorten-64-to-32"
+  fi
+fi
+```
+
+Now it should install fine!
+
+### Mavericks 10.9
+
+The directions for Mavericks are basically the same as for other Mac OS X versions. It has been [reported](https://github.com/SciRuby/nmatrix/issues/223#issuecomment-39109889) that you may also need to create a symbolic link to `libatlas.dylib`, `liblapack.dylib` and `libclapack.dylib`:
+
+**IMPORTANT**: `libatlas.dylib` is present only in the Mac OSX SDK until version 10.8, not in 10.9+. Thus you might have to install XCode 5.1.1 if you have a newer model or if you updated XCode recently. We *definitely* need to work on this.
+
+```sh
+ln -s /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.8.sdk/usr/lib/libatlas.dylib /usr/lib/libatlas.dylib
+ln -s /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libLAPACK.dylib /usr/lib/liblapack.dylib
+ln -s /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libLAPACK.dylib /usr/lib/libclapack.dylib
+```
