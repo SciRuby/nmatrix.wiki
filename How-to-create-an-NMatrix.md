@@ -1,3 +1,11 @@
+## OBSERVATION
+
+This tutorial was written for an older version of NMatrix. While most of it still works fine, remember to read the documentation or consult the mailing list if any problem happens.
+
+We should *really* think merge this document with the [[Tentative NMatrix Tutorial]]!
+
+---
+
 Let's start with the simplest thing possible: to create a NMatrix from an array of values, without any options:
 
 	>> m = N[ [2, 3, 4], [7, 8, 9] ]
