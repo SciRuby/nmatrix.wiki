@@ -1,3 +1,9 @@
+## Observation
+
+Both this tutorial and [[How to create an NMatrix]] should be merged, probably into [[Tentative NMatrix Tutorial]]. We need to centralize NMatrix documentation, so it gets easier for other people to know where to get help.
+
+---
+
 NMatrix is a linear algebra library for Ruby, written mostly in C. It can be used with or without SciRuby, but is part of the SciRuby project. NMatrix was inspired by and based heavily upon NArray, by Masahiro Tanaka.
 
 ## Installation
