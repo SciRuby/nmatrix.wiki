@@ -70,17 +70,13 @@ and yale is for working with sparse arrays.  List is less frequently used.
 
 ### An example
 
-You should be able to type in every code block in this document from here on and duplicate these results.  Some output lines are omitted for brevity.  The 'pp' method is short for 'pretty\_print' and will often be used to display the NMatrix object.
+You should be able to type in every code block in this document from here on and duplicate these results.  Some output lines are omitted for brevity.
 
 ```ruby
 % irb --simple-prompt
 >> require 'nmatrix'
 => true
 >> a = NMatrix.seq([3,5])
->> a.pp
-[[0, 1, 2, 3, 4]
-[5, 6, 7, 8, 9]
-[10, 11, 12, 13, 14]]
 
 >> a.shape
 => [3, 5]
@@ -95,11 +91,20 @@ You should be able to type in every code block in this document from here on and
 # [[no concept of itemsize or size right now]]
 
 >> b = N[6, 7, 8]
->> b.pp
-=> [6, 7, 8]
 >> #<NMatrix:0x007fec8d777780 shape:[3] dtype:int32 stype:dense>
 >> b.class
 => NMatrix
+```
+
+If you are using pry you should see a pretty-printed matrix in the output. If you are using irb, you can print out the matrix using pp:
+
+```
+>> require 'pp'
+>> pp a
+[
+  [ 0,  1,  2,  3,  4]   [ 5,  6,  7,  8,  9]   [10, 11, 12, 13, 14] ]
+>> pp b
+[6, 7, 8]
 ```
 
 ### NMatrix Creation
