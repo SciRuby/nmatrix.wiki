@@ -98,7 +98,7 @@ You should be able to type in every code block in this document from here on and
 
 If you are using pry you should see a pretty-printed matrix in the output. If you are using irb, you can print out the matrix using pp:
 
-```
+```ruby
 >> require 'pp'
 >> pp a
 [
