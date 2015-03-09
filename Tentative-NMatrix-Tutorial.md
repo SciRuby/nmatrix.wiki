@@ -129,19 +129,6 @@ The simplest is using the *N[ ]* method.  It understands arrays of arrays and wi
 
 Note that even when creating vectors, the number of opening brackets controls the dimensionality. A vector created with `N[1,2,3]` will have no orientation; but `N[ [1,2,3] ]` will be a row vector, and `N[ [1],[2],[3] ]` will be a column vector.
 
-Once we have a matrix we can take a look at its attributes:
-
-```ruby
-  >> b.dim
-  => 2
-  >> b.shape
-  => [3, 2]
-  >> b.typecode
-  => 5
-  >> b.element_size
-  => 8
-```
-
 ### Printing Arrays
 
 ### Basic Operations
