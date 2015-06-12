@@ -1,3 +1,9 @@
+(Thanks to @wlevine, see #369) In each and every case, you might find a speedup in the compilation time by using more cores. Enable the following flag when using rake:
+
+```bash
+MAKE="make -j8" rake ...
+```
+
 ## Linux
 
 ### Disable CPU throttling
