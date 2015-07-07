@@ -60,7 +60,7 @@ __NMatrix#shape__<br/>
 A matrix with _m_ number of rows and _n_ number of columns will have a shape (m,n).  The right-most number changes most rapidly while traversing the array (like Matlab, Numpy, and ruby Arrays of Arrays and opposite FORTRAN and PDL).
 
 __NMatrix#dtype__<br/>
-A symbol representing the type of array. (:byte, :int8, :int16, :int32, :int64, :float32, :float64, :complex64, :complex128, :rational64, :rational128, :object)
+A symbol representing the type of array. (:byte, :int8, :int16, :int32, :int64, :float32, :float64, :complex64, :complex128, :object)
 
 __NMatrix#stype__<br/>
 The storage type of the array (:dense, :list, :yale).  Dense is the default
