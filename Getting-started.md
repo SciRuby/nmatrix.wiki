@@ -26,10 +26,9 @@ In addition to dense matrices, NMatrix supports two types of sparse storage (lis
 * Integer (8, 16, 32, and 64-bit)
 * Floating point (32 and 64-bit)
 * Complex (64 and 128-bit)
-* Rational (32, 64, and 128-bit)
 * Ruby objects
 
-NMatrix makes use of and exposes the CBLAS API included in ATLAS. However, we have also written BLAS templates for NMatrix-supported data types that are not included in ATLAS or LAPACK (e.g., rationals).
+NMatrix makes use of and exposes the CBLAS API included in ATLAS. However, we have also written BLAS templates for NMatrix-supported data types that are not included in ATLAS or LAPACK.
 
 ## Differences from other matrix libraries
 
@@ -187,17 +186,16 @@ Some of these functions still need NMatrix instance methods. Please consider con
 NMatrix supports several data types. NMatrix will try to guess the dtype based on the first initial value you provide (e.g., NMatrix.new(4, [0.0, 1]) will be :float32), but you can choose to provide a dtype in addition to or in lieu of initial values:
 
 ```ruby
->> n = NMatrix.new(4, [0,1], dtype: :rational128)
-0/1  1/1  0/1  1/1
-0/1  1/1  0/1  1/1
-0/1  1/1  0/1  1/1
-0/1  1/1  0/1  1/1
+>> n = NMatrix.new(4, [0,1], dtype: :int64)
+0  1  0  1
+0  1  0  1
+0  1  0  1
+0  1  0  1
 >> m = NMatrix.new(4, dtype: :int64)  # Caution! No initialization of contents. Example output:
               8,  140642513449760,  0,                0
               0,                0,  0,                0
               0,                0,  0,  140642505889952
 140642512627712,      -4294967290,  1,  140734747434816
->> m = NMatrix.new(4, dtype: :rational128) # not recommended (but allowed)
 >> m = NMatrix.new(4) # 4x4 Ruby :object matrix containing only nil
 ```
 
