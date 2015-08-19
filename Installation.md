@@ -1,96 +1,75 @@
-(Thanks to @wlevine, see #369) In each and every case, you might find a speedup in the compilation time by using more cores. Enable the following flag when using rake:
+## Standard installation procedure
 
-```bash
-MAKE="make -j8" rake ...
+This section covers the standard installation procedure. The rest of the document contains operating system specific information about prerequisites that must be installed before the standard installation.
+
+To install the gem:
+
 ```
+gem install nmatrix
+```
+
+The plugin gems `nmatrix-lapacke` and `nmatrix-atlas` can be installed similarly.
+
+For developers:
+
+Run:
+
+```
+git clone https://github.com/SciRuby/nmatrix.git
+cd nmatrix/
+gem install bundler
+bundle install
+bundle exec rake compile
+bundle exec rake spec
+```
+
+(For a parallel build you can run `MAKE='make -j4' bundle exec rake compile`.) Then, if you want to try out the code without installing:
+
+```
+bundle exec rake pry
+```
+
+or if you want to install:
+
+```
+bundle exec rake install
+```
+
+The plugins `nmatrix-lapacke` and `nmatrix-atlas` can be built/installed/tested by running `rake` with the `nmatrix_plugins=X` option, e.g. `rake compile nmatrix_plugins=all`, `rake install nmatrix_plugins=atlas`, `rake clean nmatrix_plugins=atlas,lapacke`. Each of these commands apply to the `nmatrix` gem and any additional plugin gems specified. For example, `rake spec nmatrix_plugins=atlas` will test both the core `nmatrix` gem and the `nmatrix-atlas` gem.
+
 
 ## Linux
 
-### Disable CPU throttling
+### Ubuntu/Debian
 
-It is necessary to disable CPU throttling to ensure the ATLAS installation goes smoothly. Most likely, you just need to disable any power saving feature. You can install `cpupower` (or similar) and:
+**If you only want to install the main `nmatrix` gem you can skip directly to the [standard installation procedure](#standard-installation-procedure).** If you want to install the `nmatrix-atlas` and/or `nmatrix-lapacke` gems, continue reading. These gems depend on external libraries which you must install before installing the gems.
 
-```bash
-cpupower frequency-set -g performance
+For nmatrix-atlas, you must install the ATLAS library. The easiest way to do this is to use the version in the repository:
+
+```
+sudo apt-get install atlas-base-dev
 ```
 
-Install it on Arch Linux via `sudo pacman -Su cpupower`.
+and then use the [update-alternatives command](https://wiki.debian.org/DebianScience/LinearAlgebraLibraries) to set ATLAS as your default provider of `liblapack.so` and `libblas.so` libraries:
 
-**Note**: We should add instructions for more distros, shouldn't we?
-
-### Ubuntu
-
-#### version 13.04 (raring) and NMatrix 0.0.9
-```bash
-sudo apt-get install libatlas-base-dev
-sudo apt-get --purge remove liblapack-dev liblapack3 liblapack3gf
-[sudo] gem install nmatrix
 ```
-#### version 12.04 (precise) with any NMatrix or version 13.04 (raring) and NMatrix < 0.0.9
-
-```bash
-sudo apt-get install libatlas-base-dev
-sudo apt-get --purge remove liblapack-dev liblapack3 liblapack3gf
-export CPLUS_INCLUDE_PATH=/usr/include/atlas
-export C_INCLUDE_PATH=/usr/include/atlas
-[sudo] gem install nmatrix
+sudo update-alternatives --set liblapack.so.3 /usr/lib/atlas-base/atlas/liblapack.so.3
+sudo update-alternatives --set liblapack.so /usr/lib/atlas-base/atlas/liblapack.so
+sudo update-alternatives --set libblas.so.3 /usr/lib/atlas-base/atlas/libblas.so.3
+sudo update-alternatives --set libblas.so /usr/lib/atlas-base/atlas/libblas.so
 ```
 
-The order here can make a difference if you have libraries that depend on liblapack installed (e.g. R or numpy).  We install the atlas packages first because they will typically satisfy the dependencies of these packages.  The environment variables are critical for compilation, but you only need them present during compilation.
+This step prevents any other versions of LAPACK you might have installed from interfering with ATLAS. (On older Ubuntu versions (12.04), you should replace `liblapack.so.3` with `liblapack.so.3gf` and `libblas.so.3` with `libblas.so.3gf`.) After this you should be able to build nmatrix-atlas (and also nmatrix-lapacke).
 
-If you are getting compile or runtime errors, you may want verify that you have no lapack libraries installed.  Just run the following command (may need to install aptitude "sudo apt-get install aptitude"):
+nmatrix-lapacke is designed to work with any implementation of LAPACK and BLAS, rather than just working with ATLAS. If you limit yourself to packages in the repositories you have three choices: ATLAS (see above), the reference implementations of LAPACK and BLAS (`sudo apt-get install liblapack-dev`) and OpenBLAS (`sudo apt-get install libopenblas-dev`, doesn't work in Ubuntu <14.10). As above, you must use the `update-alternatives` command to select the correct variety of LAPACK and BLAS, before you attempt to install. The [`switch_lapack_ubuntu.rb` script](https://github.com/wlevine/nmatrix/blob/lapack_plugin/switch_lapack_ubuntu.rb) is designed to help with this (but has only been tested on Ubuntu 15.04).
 
-```bash
-# this command should return *NOTHING*!  Uninstall any packages it may return
-aptitude search lapack | grep '^i'
-```
+Which flavor of LAPACK should you use? The reference implementation will be the slowest by far, but it is most likely to be already installed on your system as many other programs depend on it. ATLAS and OpenBLAS will be faster, and even faster if you build them from source. The OpenBLAS package in the repository (Ubuntu 15.04) is built with multi-threading enabled, while the ATLAS package is not, so this could make a big difference on multi-core machines.
 
-Explanation: If you have the liblapack or liblapack-dev packages installed then your compilation (or runtime) will fail because Ubuntu gives preference to clapack.h or the associated .so from liblapack and it doesn't have all the functions necessary for nmatrix to function.  So, if you get an error related to  **clapack_dgetrf**, then it's probably because you still have liblapack installed (both the dev and binary need to be uninstalled)!
-
-##### Tuning your Blas/Lapack (optional)
-
-Follow [these instructions](http://sciruby.com/docs/installation/atlas.html).  Additional notes:
-
-* You should be **inside** the outputatlas directory when you run the big configure command.
-* 'make install' will fail, so you will need to manually copy over the lib files and make softlinks as directed in link.
-* Make sure to adjust your CPLUS_INCLUDE_PATH and C_INCLUDE_PATH accordingly for compilation of nmatrix.
-* Make sure you do not have liblapack deb packages installed, as discussed above.
-
-##### Compiling from source
-
-Assuming you have ATLAS installed (and no lapack packages) as shown above:
-
-```bash
-git clone https://github.com/SciRuby/nmatrix.git 
-# or "git clone git@github.com:SciRuby/nmatrix.git" if you have push privileges
-cd nmatrix
-gem install bundler  # if you don't already have it
-bundle install
-export CPLUS_INCLUDE_PATH=/usr/include/atlas  # or wherever your atlas .h files are
-export C_INCLUDE_PATH=/usr/include/atlas   # or wherever your atlas .h files are
-bundle exec rake compile  # 'clobber' or 'clean' also useful # expect lots of warnings
-bundle exec rake spec  # ... => 561 examples, 3 failures, 26 pending
-bundle exec ruby -I lib -S irb  # to play around interactively
-```
-
-_Validated on ruby 2.0.0-p195 and 1.9.3-p429, 2013-08-08 for nmatrix v0.0.5-37-g0651c75_
-
-##### Troubleshooting
-
-The above instructions *should* work without fail.  If they don't, [email me](https://github.com/jtprince) and I'll update them for the current Ubuntu version and current nmatrix.
-
-Advice that has been helpful in the past:
-* Some errors may be squelched by setting your locale: LANG="en_US" gem install nmatrix
-* If you have compile link head error, please check the libcblas.so, libatlas.so and cblas.h atlas.h file
-with apt-file tool:
-```bash
-apt-file search xxx.h
-```
-Then `ln -s` with proper path.
+It also should be possible to build nmatrix-lapacke with the [Intel MKL](https://software.intel.com/en-us/intel-mkl) (non-free, not available in repositories), but this is not officially supported. [This might be helpful](https://github.com/wlevine/nmatrix/blob/lapack_plugin/ext/nmatrix_lapacke/extconf.rb#L178).
 
 ### Archlinux
 
-You should install the `atlas-lapack` package from AUR. If you use `yaourt`:
+If you want to install the `nmatrix-atlas` gem, you should install the `atlas-lapack` package from AUR. If you use `yaourt`:
 
 ```bash
 yaourt atlas-lapack
@@ -104,139 +83,33 @@ Installing `atlas-lapack` will require removing the packages `blas`, `cblas` and
 
 ## Mac OS X
 
-**Note**: We should merge these tutorials into one. How much is really necessary? Is there something we can assume in order to simplify these steps?
+You will need to install the [Command Line Tools](http://osxdaily.com/2014/02/12/install-command-line-tools-mac-os-x/) and [Homebrew](http://brew.sh/).
 
-### Lion 10.7.4
+The one tricky step is that you will need a recent version of gcc. One easy way to install this is thru [homebrew-versions](https://github.com/Homebrew/homebrew-versions) (note that nmatrix doesn't yet support gcc >=5.0):
 
-#### Xcode
+```
+brew tap homebrew/versions
+brew install gcc48
+```
 
-Download Xcode from the App Store and run Install Xcode. Run Xcode and open its Preferences pane. Go to the Downloads tab and install Command Line Tools.
+gcc will now be available at `/usr/local/bin/gcc-4.8` and `/usr/local/bin/g++-4.8`. nmatrix will automatically detect these versions of gcc, so now you can proceed with the [standard installation procedure](#standard-installation-procedure).
 
-#### Homebrew
+OS X comes pre-installed with `liblapack.dylib` and `libblas.dylib`, so you should be able to install the `nmatrix-lapacke` with no extra work.
 
-You will need [Homebrew](http://mxcl.github.com/homebrew/). Make sure everything's OK with `brew doctor`.
+### Installing ATLAS
 
-#### Upgrade GCC
+The version of ATLAS provided by Apple doesn't include CLAPACK, which means that many useful features will be missing from the `nmatrix-atlas` gem. For this is reason it is recommended to use `nmatrix-lapacke` instead of `nmatrix-atlas`. However if you really want to use `nmatrix-atlas`, here is one way to set up ATLAS:
 
-Check your version of GCC:
+First you will need an older version of XCode (5.1.1 or lower), available for download [here](https://developer.apple.com/downloads). This is because newer version of XCode don't include ATLAS.
 
-    gcc -v
+Then you will need to set up a few symlinks for the relevant files
 
-If it's less than 4.3, you need to upgrade. First, check the path to the Xcode directory:
-
-    xcode-select -print-path
-
-Check if that directory exists. If not, you will need to run something like:
-
-    sudo xcode-select -switch /Applications/Xcode.app/Contents/Developer
-
-Otherwise, you will see the following error when compiling:
-
-    Error: No developer directory found at /Developer. Run /usr/bin/xcode-select to update the developer directory path.
-
-You can now install a newer GCC using [this script](https://github.com/SciRuby/nmatrix/blob/master/scripts/mac-brew-gcc.sh) that's part of NMatrix, or use Homebrew below:
-
-    brew install https://raw.github.com/Homebrew/homebrew-dupes/master/gcc.rb
-
-`/usr/bin/gcc` and `/usr/bin/g++` should be symlinks. Point them to the newer version:
-
-    sudo ln -nfs /usr/local/bin/gcc-4.7 /usr/bin/gcc
-    sudo ln -nfs /usr/local/bin/g++-4.7 /usr/bin/g++
-
-These are the paths where Homebrew installs gcc binaries. If you used the script included with NMatrix, the symlinks are as follows:
-
-    sudo ln -nfs /usr/gcc-4.7.2/bin/gcc-4.7.2 /usr/bin/gcc
-    sudo ln -nfs /usr/gcc-4.7.2/bin/g++-4.7.2 /usr/bin/g++
-
-#### Compile NMatrix
-
-Clean up any previous attempts to compile:
-
-    rake clean
-
-We want to include `cblas.h` but not `clapack.h`. Both are in `/System/Library/Frameworks/Accelerate.framework/Versions/Current/Frameworks/vecLib.framework/Versions/Current/Headers/`, so we can't just set `C_INCLUDE_PATH` and `CPLUS_INCLUDE_PATH`. Instead, create a symlink:
-
-```sh
+```
 sudo ln -s /System/Library/Frameworks/Accelerate.framework/Versions/Current/Frameworks/vecLib.framework/Versions/Current/Headers/cblas.h /usr/include/cblas.h
+sudo ln -s /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.8.sdk/usr/lib/libatlas.dylib /usr/lib/libatlas.dylib
 ```
 
-Unset environment variables, in case you had previously set them:
-
-```sh
-unset C_INCLUDE_PATH
-unset CPLUS_INCLUDE_PATH
-```
-
-Now you can compile NMatrix:
-
-```sh
-git clone https://github.com/SciRuby/nmatrix.git
-cd nmatrix
-bundle
-bundle exec rake compile
-```
-
-If that worked, you can install it (`N` is the current version number):
-
-```sh
-bundle exec rake repackage
-gem install pkg/nmatrix-0.0.N.gem
-```
-
-If you receive an error similar to the following when trying to `require` the library:
-
-```
-$ irb
-> require 'nmatrix'
-LoadError: dlopen(...):
-Symbol not found: _clapack_cgetrf
-```
-
-Try to compile and install the gem with the option `--with-lapacklib`:
-
-```sh
-bundle exec rake clean
-bundle exec rake compile -- --with-lapacklib
-bundle exec rake spec
-bundle exec rake repackage
-gem install pkg/nmatrix-0.0.N.gem -- --with-lapacklib
-```
-
-See [#34](https://github.com/SciRuby/nmatrix/issues/34) if you have any issues.
-
-### Mountain Lion 10.8.2
-
-Follow the [instructions below from 10.7.4](https://github.com/SciRuby/nmatrix/wiki/Installation#lion-1074), with the following alterations:
-
-1. Change the last uncommented line in the script from `make install` to `sudo make install`. You will need to enter your password when prompted
-
-2. *You will need to recompile ruby with the new gcc*. This is very important!
-
-3. If you are using `ruby-build` or `rbenv-install` and you have errors recompiling ruby with the new compiler, you have two options:
- 1. One solution is [found here](https://gist.github.com/sferik/4014963#comment-851146).
- 2. Read [this issue](https://github.com/sstephenson/ruby-build/issues/325). You can work around it by commenting out the following lines in the ruby-build script:
-
-```
-if type clang &>/dev/null; then
-  if "${CC:-clang}" -x c /dev/null -E -Wno-error=shorten-64-to-32 &>/dev/null; then
-    RUBY_CFLAGS="$RUBY_CFLAGS -Wno-error=shorten-64-to-32"
-  fi
-fi
-```
-
-Now it should install fine!
-
-### Mavericks 10.9
-
-The directions for Mavericks are basically the same as for other Mac OS X versions. It has been [reported](https://github.com/SciRuby/nmatrix/issues/223#issuecomment-39109889) that you may also need to create a symbolic link to `libatlas.dylib`, `liblapack.dylib` and `libclapack.dylib`:
-
-**IMPORTANT**: `libatlas.dylib` is present only in the Mac OSX SDK until version 10.8, not in 10.9+. Thus you might have to install XCode 5.1.1 if you have a newer model or if you updated XCode recently. After that, point your libatlas symlink to that other XCode installation.
-
-```sh
-ln -s /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.8.sdk/usr/lib/libatlas.dylib /usr/lib/libatlas.dylib
-ln -s /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libLAPACK.dylib /usr/lib/liblapack.dylib
-ln -s /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libLAPACK.dylib /usr/lib/libclapack.dylib
-```
+After this it should be possible to build `nmatrix-atlas`
 
 ## Notes
 
