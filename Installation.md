@@ -1,4 +1,4 @@
-NOTE: These instructions are for the latest development version of nmatrix. For the latest release 0.1.0, see [the previous version of these instructions](https://github.com/SciRuby/nmatrix/wiki/Installation/2ac41c62d35c79468d3d8169be0ccba238c3c921).
+NOTE: These instructions are for nmatrix 0.2.0 and later. For 0.1.0 and earlier releases, see [the previous version of these instructions](https://github.com/SciRuby/nmatrix/wiki/Installation/2ac41c62d35c79468d3d8169be0ccba238c3c921).
 
 ## Standard installation procedure
 
