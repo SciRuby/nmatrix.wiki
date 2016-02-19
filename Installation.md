@@ -49,7 +49,7 @@ The plugins `nmatrix-lapacke` and `nmatrix-atlas` can be built/installed/tested 
 For nmatrix-atlas, you must install the ATLAS library. The easiest way to do this is to use the version in the repository:
 
 ```
-sudo apt-get install atlas-base-dev
+sudo apt-get install libatlas-base-dev
 ```
 
 and then use the [update-alternatives command](https://wiki.debian.org/DebianScience/LinearAlgebraLibraries) to set ATLAS as your default provider of `liblapack.so` and `libblas.so` libraries:
