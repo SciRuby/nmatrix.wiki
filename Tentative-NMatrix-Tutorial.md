@@ -1,13 +1,17 @@
-* [Credit & Disclaimer](#credit-&-disclaimer)
-* [Prerequisites](#prerequisites)
-* [Rules for editing](#rules-for-editing)
+## Table of contents
+* [Introduction](#introduction)
+  * [Credit & Disclaimer](#credit-&-disclaimer)
+  * [Prerequisites](#prerequisites)
+  * [Rules for editing](#rules-for-editing)
 * [The basics](#the-basics)
 
-## Credit & Disclaimer
+## Introduction
+
+### Credit & Disclaimer
 
 * This tutorial is meant to mimic *as closely as possible* the [Tentative NumPy Tutorial](http://www.scipy.org/Tentative_NumPy_Tutorial) (as of August 2013) but for [SciRuby's](http://sciruby.com/) [NMatrix](https://github.com/SciRuby/nmatrix).  Because of this, examples and wording are used extensively from the [Tentative Numpy Tutorial](http://www.scipy.org/Tentative_NumPy_Tutorial) **with little or no modification from the original**.  This is intentional, hereby disclosed, and hopefully justified given the nature of this project.  The authors of this tutorial express deep appreciation to those responsible for the excellent [Numpy](http://numpy.scipy.org/) and [Tentative Numpy Tutorial](http://www.scipy.org/Tentative_NumPy_Tutorial).  In addition, NMatrix was based heavily off of Masahiro Tanaka's excellent [NArray](http://narray.rubyforge.org/) work.
 
-## Prerequisites
+### Prerequisites
 
 Before reading this tutorial you should know a bit of Ruby. If you would like to refresh your memory, take a look at [the Ruby quickstart tutorial](http://www.ruby-lang.org/en/documentation/quickstart/), the [tutorials at rubymonk](http://rubymonk.com/), or [tryruby](http://tryruby.org/levels/1/challenges/0).  If you wish to work the examples in this tutorial, you must also have some software installed on your computer. Minimally:
 
@@ -29,7 +33,7 @@ Also, take a look at:
 * SciRuby(http://sciruby.com/) for additional scientific tools with growing
   NMatrix compatibility
 
-## Rules for Editing
+### Rules for Editing
 
 1. Follow the [Tentative NumPy Tutorial](http://www.scipy.org/Tentative_NumPy_Tutorial) as closely as possible.
 2. Aim to implement similar *functionality*, but in a ruby-ish way.
