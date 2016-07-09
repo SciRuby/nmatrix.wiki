@@ -74,8 +74,9 @@ Key attributes of an NMatrix are:
 * `NMatrix#dtype` : A symbol representing the type of array. (`:byte`, `:int8`, `:int16`, `:int32`, `:int64`, `:float32`, `:float64`, `:complex64`, `:complex128`, `:object`)
 * `NMatrix#stype` : The storage type of the array (`:dense`, `:list`, `:yale`).  Dense is the default
 and yale is for working with sparse arrays.  List is less frequently used.
+* `NMatrix.size` : the total number of elements of the array. This is equal to the product of the elements of shape.
 
-_[NOTE: .itemsize and .size have no real equivalent right now.  Also, access to underlying data (.data in numpy) is not well-defined]_
+_[NOTE: The numpy `ndarray.itemsize` has no real equivalent right now.  Also, access to underlying data (`ndarray.data` in numpy) is not well-defined]_
 
 ### An example
 
