@@ -1,3 +1,8 @@
+* [Credit & Disclaimer](#credit-&-disclaimer)
+* [Prerequisites](#prerequisites)
+* [Rules for editing](#rules-for-editing)
+* [The basics](#the-basics)
+
 ## Credit & Disclaimer
 
 * This tutorial is meant to mimic *as closely as possible* the [Tentative NumPy Tutorial](http://www.scipy.org/Tentative_NumPy_Tutorial) (as of August 2013) but for [SciRuby's](http://sciruby.com/) [NMatrix](https://github.com/SciRuby/nmatrix).  Because of this, examples and wording are used extensively from the [Tentative Numpy Tutorial](http://www.scipy.org/Tentative_NumPy_Tutorial) **with little or no modification from the original**.  This is intentional, hereby disclosed, and hopefully justified given the nature of this project.  The authors of this tutorial express deep appreciation to those responsible for the excellent [Numpy](http://numpy.scipy.org/) and [Tentative Numpy Tutorial](http://www.scipy.org/Tentative_NumPy_Tutorial).  In addition, NMatrix was based heavily off of Masahiro Tanaka's excellent [NArray](http://narray.rubyforge.org/) work.
