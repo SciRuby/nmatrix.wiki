@@ -4,6 +4,13 @@
   * [Prerequisites](#prerequisites)
   * [Rules for editing](#rules-for-editing)
 * [The basics](#the-basics)
+  * [An example](#an-example)
+  * [NMatrix creation](#nmatrix-creation)
+  * [Printing Arrays](#printing-arrays)
+  * [Basic Operations](#basic-operations)
+  * [Universal Methods](#universal-methods)
+  * [Indexing, Slicing and Iterating](#indexing-,-slicing-and-iterating)
+
 
 ## Introduction
 
