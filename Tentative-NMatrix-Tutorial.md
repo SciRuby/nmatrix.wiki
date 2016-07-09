@@ -69,20 +69,13 @@ N[[1, 0, 0], [0, 1, 2]]  # as an NMatrix
 
 Key attributes of an NMatrix are:
 
-__NMatrix#dim__<br/>
-the number of axes (dimensions) of the array.
-
-__NMatrix#shape__<br/>
-A matrix with _m_ number of rows and _n_ number of columns will have a shape (m,n).  The right-most number changes most rapidly while traversing the array (like Matlab, Numpy, and ruby Arrays of Arrays and opposite FORTRAN and PDL).
-
-__NMatrix#dtype__<br/>
-A symbol representing the type of array. (:byte, :int8, :int16, :int32, :int64, :float32, :float64, :complex64, :complex128, :object)
-
-__NMatrix#stype__<br/>
-The storage type of the array (:dense, :list, :yale).  Dense is the default
+* `NMatrix#dim` : the number of axes (dimensions) of the array.
+* `NMatrix#shape` : A matrix with _m_ number of rows and _n_ number of columns will have a shape (m,n).  The right-most number changes most rapidly while traversing the array (like Matlab, Numpy, and ruby Arrays of Arrays and opposite FORTRAN and PDL).
+* `NMatrix#dtype` : A symbol representing the type of array. (`:byte`, `:int8`, `:int16`, `:int32`, `:int64`, `:float32`, `:float64`, `:complex64`, `:complex128`, `:object`)
+* `NMatrix#stype` : The storage type of the array (`:dense`, `:list`, `:yale`).  Dense is the default
 and yale is for working with sparse arrays.  List is less frequently used.
 
-[NOTE: .itemsize and .size have no real equivalent right now.  Also, access to underlying data (.data in numpy) is not well-defined]
+_[NOTE: .itemsize and .size have no real equivalent right now.  Also, access to underlying data (.data in numpy) is not well-defined]_
 
 ### An example
 
