@@ -6,6 +6,9 @@
 * [The basics](#the-basics)
   * [An example](#an-example)
   * [NMatrix creation](#nmatrix-creation)
+    * [Standard way](standard-way)
+    * [Simpler constructor for matrices](simpler-constructor-for-matrices)
+    * [Dimensions and Orientations](dimensions-and-orientation)
   * [Printing Arrays](#printing-arrays)
   * [Basic Operations](#basic-operations)
   * [Universal Methods](#universal-methods)
@@ -118,26 +121,76 @@ If you are using [pry](http://pryrepl.org/) you should see a pretty-printed matr
 ```
 
 ### NMatrix Creation
+#### Standard way.
+Currently, you create NMatrix objects with the ``NMatrix#new`` method. The first parameter is the dimensions of the matrix, and the second parameter contains the initial values. 
 
-There are several ways to create NMatrix objects.
-
-```ruby
->> a = N[[2,3,4]]
->> a.dtype
-=> :int32
->> b = N[[1.2, 3.5, 5.1]]
->> b.dtype
-=> :float64
->> c = N[[2],[3],[4]] # same result as N[[2,3,4]].transpose
-```
-
-The simplest is using the *N[ ]* method.  It understands arrays of arrays and will correctly deduce the correct type of the NMatrix (based on the element with highest typecode).
+For example, the following creates a 3x4 matrix filled with zeros:
 
 ```ruby
->> b = NMatrix[ [1.5, 2, 3], [4, 5, 6] ] 
+m = NMatrix.new([3,4], 0)
 ```
 
-Note that even when creating vectors, the number of opening brackets controls the dimensionality. A vector created with `N[1,2,3]` will have no orientation; but `N[ [1,2,3] ]` will be a row vector, and `N[ [1],[2],[3] ]` will be a column vector.
+If the first parameter is an integer, ``NMatrix.new`` returns a square matrix.
+
+```ruby
+m = NMatrix.new( 4, 0)   # Same as NMatrix.new( [4,4], 0 )
+```
+
+Matrices need not have only two dimensions:
+
+```ruby
+# Create a 3D matrix (4 x 4 x 4)
+m = NMatrix.new([4,4,4], 0)
+```
+
+In addition, the second parameter to ``NMatrix.new`` can be an array which specifies all the values in the matrix:
+
+```ruby
+m = NMatrix.new([2,5], [1,2,3,4,5,6,7,8,9,0])
+# [1, 2, 3, 4, 5]
+# [6, 7, 8, 9, 0]
+```
+
+If the array of values has fewer elements than the matrix requires, ``NMatrix.new`` will repeat the array as many times as required:
+
+```ruby
+m = NMatrix.new([3,6], [1,2,3])
+# [1, 2, 3, 1, 2, 3]
+# [1, 2, 3, 1, 2, 3]
+# [1, 2, 3, 1, 2, 3]
+```
+
+#### Simpler constructor for matrices
+
+Thanks to [Daniel Carrera](https://github.com/dcarrera), we have an in-line constructor that makes creating matrices a very simple and readable operation:
+
+```ruby
+a = N[ [1,2,3,4] ]                    # =>  [ [1.0  2.0  3.0  4.0] ]
+a = N[ [1,2,3,4], dtype: :int32 ]     # =>  [ [1    2    3    4] ]
+a = N[ [1,2,3], [3,4,5] ]             # =>  1.0  2.0  3.0
+                                      #     3.0  4.0  5.0
+```
+
+Note that `N[1,2,3,4]` will create a "dimensionless" (technically 1-dimensional) vector. We advise creating a vector with the same dimensionality as the matrices you're working with. For two dimensions:
+
+```ruby
+N[ [1,2,3,4] ] # row vector # [1, 2, 3, 4]
+N[ [1],[2],[3],[4] ] # column vector [ [1]   [2]   [3]   [4] ]
+N[ [1,2,3,4] ].transpose == N[[1], [2],[3],[4]] # true
+```
+
+#### Dimensions and orientations
+
+One-dimensional matrices aren't really one-dimensional. They are _n_-dimensional, but _n_-1 of their dimensions are length 1.
+
+Here's how you create vectors with different orientations:
+
+```ruby
+>> x = NMatrix.new([4], [1,2,3,4]) # no orientation (dimensionless/1-dimensional)
+>> x = NMatrix.new([4,1], [1,2,3,4]) # column vector in two dimensions (4 rows, 1 column)
+>> x = NMatrix.new([1,4], [1,2,3,4]) # row vector in two dimensions (1 row, 4 columns)
+>> x = NMatrix.new([4,1,1], [1,2,3,4]) # column vector in three dimensions (4 rows, 1 column, 1 layer)
+```
 
 ### Printing Arrays
 
