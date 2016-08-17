@@ -265,29 +265,77 @@ pry -r nmatrix
 
 Arithmetic operations on NMatrix objects apply elementwise.  A new NMatrix is created and filled with the result.
 
+*  `a + a`       : Element-wise / Matrix addition.
+*  `a - a`       : Element-wise / Matrix subtraction.
+*  `a ** 3`      : Element-wise exponentiation.
+*  `a / 2`       : Element-wise division.
+*  `a * a`       : Element-wise multiplication.
+*  `a.dot a`     : Matrix dot-product multiplication.
+
+Example : 
 ```ruby
- >> a = N[20.0,30.0,40.0,50.0]
- => [20.0, 30.0, 40.0, 50.0 shape:[4] dtype:float64 stype:dense>
- >> b = N.seq [4]
- => [0, 1, 2, 3 shape:[4] dtype:int32 stype:dense> 
- >> c = a-b
- => [20.0, 29.0, 38.0, 47.0 shape:[4] dtype:float64 stype:dense>
- >> b**2
- => [0, 1, 4, 9 shape:[4] dtype:int32 stype:dense>
- >> a.map{|e| Math.sin(e)} * 10
- => [9.129452507276277, -9.880316240928618, 7.451131604793488, -2.6237485370392877 shape:[4] dtype:float64 stype:dense>
- >> a < 35
- => [true, true, false, false shape:[4] dtype:object stype:dense> 
+irb -r nmatrix --noecho --simple-prompt 
+>> require "pp"
+>> a = NMatrix.new([2, 2],[1, 0, -1, 3])
+>> b = NMatrix.new([2, 2],[3, 1, 2, 1])
+>> pp a
+
+[
+  [ 1, 0]
+  [-1, 3]
+]
+>> pp b
+
+[
+  [3, 1]
+  [2, 1]
+]
+>> pp a + b
+
+[
+  [4, 1]
+  [1, 4]
+]
+>> pp a - b
+
+[
+  [-2, -1]
+  [-3,  2]
+]
+>> pp a * b
+
+[
+  [ 3, 0]
+  [-2, 3]
+]
+>> pp a **2
+
+[
+  [1, 0]
+  [1, 9]
+]
+>> pp a.dot b
+
+[
+  [3, 1]
+  [3, 2]
+]
+>> pp a > 0
+
+[
+  [ true, false]
+  [false,  true]
+]
+
+>> pp a.map {|e| e * 10}
+
+[
+  [ 10,  0]
+  [-10, 30]
+]
 ```
 Unlike in many matrix languages, the product operator * operates elementwise on NMatrix objects.  The matrix product can be performed using the `dot` function.
-```ruby
- >> a = N[[1,1], [0,1]]
- >> b = N[[2,0], [3,4]]
- >> a*b
- => [2, 0, 0, 4 shape:[2,2] dtype:int32 stype:dense>
- >> a.dot b
- => [5, 4, 3, 4 shape:[2,2] dtype:int32 stype:dense> 
-```
+
 _TODO: `+=`-like operators_
 
 When operating with NMatrix objects of different types, the type of the resulting array corresponds to the more general or precise one (a behavior known as upcasting).
