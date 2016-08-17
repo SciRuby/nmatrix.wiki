@@ -193,6 +193,73 @@ Here's how you create vectors with different orientations:
 ```
 
 ### Printing Arrays
+There are two methods to print NMatrix, `puts` and `pp`. The output of `puts` is mainly used for debugging and you should prefer the `pretty_print` ouput. Here is an irb session that show the different outputs of those methods:
+
+*  The pretty print method offers a nice ouput for the NMatrix objects.
+```ruby
+irb(main):001:0> n = NMatrix.new([2, 3], 0)
+=> #<NMatrix:0x0000000174e860 shape:[2,3] dtype:int32 stype:dense>
+irb(main):002:0> require "pp"
+=> true
+irb(main):003:0> pp n
+
+[
+  [0, 0, 0]
+  [0, 0, 0]
+]
+```
+*  The `puts` output is more compact.
+
+```ruby
+=> #<NMatrix:0x0000000174e860 shape:[2,3] dtype:int32 stype:dense>
+irb(main):004:0> puts n
+[0, 0, 0, 0, 0, 0]
+=> nil
+```
+
+* The `pp` output for 3d matrix is the following:
+
+```ruby
+n3d = NMatrix.new([2, 3, 4], 0)
+=> #<NMatrix:0x00000001554f00 shape:[2,3,4] dtype:int32 stype:dense>
+irb(main):006:0> pp n3d
+
+{ layers:
+  [
+    [0, 0, 0]
+    [0, 0, 0]
+  ]
+
+  [
+    [0, 0, 0]
+    [0, 0, 0]
+  ]
+
+  [
+    [0, 0, 0]
+    [0, 0, 0]
+  ]
+
+  [
+    [0, 0, 0]
+    [0, 0, 0]
+  ]
+}
+```
+
+*  Printing big matrix
+
+For now, the printing of the content of NMatrix objects does not depend on its size like with NumPy. For example with the pry interpreter, when you create a NMatrix, it call `pp` on it. It could be problematic if you create a big matrix because it displays the content of the matrix:
+
+```ruby
+pry -r nmatrix
+[1] pry(main)> n = NMatrix.new([100, 100], 0)
+=> 
+[
+  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+# 99 lines like this one
+# cut for conciseness
+```
 
 ### Basic Operations
 
