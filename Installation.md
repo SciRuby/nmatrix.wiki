@@ -94,7 +94,23 @@ brew tap homebrew/versions
 brew install gcc48
 ```
 
-gcc will now be available at `/usr/local/bin/gcc-4.8` and `/usr/local/bin/g++-4.8`. nmatrix will automatically detect these versions of gcc, so now you can proceed with the [standard installation procedure](#standard-installation-procedure).
+gcc will now be available at `/usr/local/bin/gcc-4.8` and `/usr/local/bin/g++-4.8`. nmatrix will automatically detect these versions of gcc.
+If this newly installed version(gcc-4.8) is not detected, means you haven't added this line in your `.bash_profile` : 
+
+`export PATH=/usr/local/bin:$PATH$`
+
+Add it in your `.bash_profile` and then run `$ source .bash_profile`. Another way is running this command in your terminal :
+
+```
+
+$ cd usr/local/bin 
+$ rm gcc # remove if present
+$ ln -s gcc-4.8 gcc
+$ gcc -v # this will show your 4.8 version
+
+```
+
+so now you can proceed with the [standard installation procedure](#standard-installation-procedure).
 
 OS X comes pre-installed with `liblapack.dylib` and `libblas.dylib`, so you should be able to install the `nmatrix-lapacke` with no extra work.
 
