@@ -2,6 +2,12 @@ The goal of this page is to give a general overview of NMatrix for those who may
 
 Portions of this guide were taken from the *NMatrix Red Book* by John Woods.
 
+### Hacking the codebase.
+NMatrix has a huge codebase. For NMatrix-MRI, you must be acquainted with creating C extensions for Ruby. To dive deep into creating C extensions you can go through this [resource](https://silverhammermba.github.io/emberb/c/).
+
+NMatrix-MRI backend has been written in `C` and `C++`.
+To learn how to use `C++` with `C`, you can see this [resource](https://isocpp.org/wiki/faq/mixing-c-and-cpp).
+Hacking NMatrix-JRuby is covered on this [page](https://github.com/SciRuby/nmatrix/wiki/NMatrix-for-JRuby).
 
 ### Terminology
 
